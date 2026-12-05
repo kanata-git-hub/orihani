@@ -4,7 +4,7 @@ WORKDIR /app
 
 # 패키지 파일 복사 및 의존성 설치
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 # 전체 소스 복사 및 Vite 빌드 실행
 COPY . .
