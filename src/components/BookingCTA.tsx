@@ -6,12 +6,12 @@ const BookingContext = createContext<(() => void) | null>(null);
 const bookingOptions = [
   {
     title: '소화불량 한약 예약',
-    description: '자주 체하고 속이 불편할 때',
+    description: '오리속편탕 · 속쓰림과 잦은 체기',
     href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8217161',
   },
   {
     title: '만성 피로 한약 예약',
-    description: '쉬어도 피곤하고 기력이 떨어질 때',
+    description: '오리원기탕 · 쉬어도 남는 피로',
     href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8217294',
   },
   {

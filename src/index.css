@@ -58,8 +58,21 @@ body {
 .care-blue {background:#e8f0fa;color:#315d80;}
 .care-callout {padding:24px 0;}
 .care-offer {margin-top:24px;padding:24px 20px;border-radius:20px;background:#fff3d4;}
-.care-section .care-price {font-size:25px;line-height:1.5;}
-.care-price strong {font-size:36px;white-space:nowrap;color:#a94328;}
+.care-internal .care-heading {margin:0;}
+.care-internal .care-heading h2 {margin:0;font-size:clamp(22px,3.2vw,34px);}
+.care-internal .care-heading strong {color:#235b49;font-size:clamp(31px,5vw,52px);}
+.care-internal h3,.care-internal h4,.herbal-goal strong {text-wrap:balance;}
+.care-internal h3 span,.herbal-goal strong span,.herbal-terms span {display:inline-block;}
+.care-internal .care-card {text-align:center;}
+.herbal-goal {background:#f4f7ef;border-left:4px solid #396d58;line-height:1.65;}
+.herbal-goal strong {margin-bottom:6px;color:#235b49;}
+.herbal-goal b {color:#235b49;}
+.care-offer h3 {font-size:22px;}
+.herbal-prices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 16px;padding:14px 0;text-align:center;border-block:1px solid #e7d4a7;line-height:1.4;}
+.herbal-prices div + div {border-left:1px solid #d7be88;}
+.herbal-prices dt {font-size:21px;font-weight:700;}
+.herbal-prices dd {margin:0;color:#705e50;font-size:16px;}
+.herbal-prices strong {display:block;margin:2px 0 4px;color:#a94328;font-size:clamp(28px,5vw,36px);}
 .care-section .care-note {font-size:15px;line-height:1.75;color:#705e50;}
 .care-chart {margin:20px 0 0;padding:16px 8px 20px;background:#fffdf8;border-radius:20px;color:#49362e;}
 .care-chart img {width:100%;max-width:480px;height:auto;display:block;margin:auto;}
@@ -107,8 +120,10 @@ body {
   .care-section .care-note {line-height:1.6;margin-bottom:10px;}
   .care-offer {padding:14px;margin-top:14px;border-radius:16px;}
   .care-offer p {margin-bottom:6px;}
-  .care-offer .care-price {font-size:23px;line-height:1.35;}
-  .care-offer .care-price strong {font-size:32px;}
+  .care-internal .care-card {padding:14px 6px;}
+  .care-internal .care-card h4 {font-size:clamp(17px,5vw,20px);}
+  .care-internal .care-card p {font-size:clamp(15px,4.4vw,17px);}
+  .herbal-prices {margin-bottom:12px;padding:10px 0;}
   .care-offer .care-note {margin:8px 0 0;}
   .care-actions {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;margin-top:14px;}
   .care-actions>.care-button:only-child {grid-column:1/-1;}
@@ -132,6 +147,15 @@ body {
   .care-auto-treatments h4:nth-of-type(1),.care-auto-treatments p:nth-of-type(1) {grid-column:1;}
   .care-auto-treatments h4:nth-of-type(2),.care-auto-treatments p:nth-of-type(2) {grid-column:2;}
   .care-auto-treatments h4:nth-of-type(3),.care-auto-treatments p:nth-of-type(3) {grid-column:3;}
+}
+
+/* Both guides have direct booking actions. Leave their prices unobstructed. */
+@media (max-width: 1360px) {
+  .care-internal[data-in-view="true"] ~ .booking-trigger.fixed {visibility:hidden;transition:none;}
+}
+@media (max-width: 359px) {
+  .care-internal .care-actions {grid-template-columns:minmax(0,1fr);}
+  .care-internal .herbal-goal strong {font-size:19px;}
 }
 
 /* One-row clinic navigation at phone widths. */
