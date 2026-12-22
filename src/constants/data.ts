@@ -1,3 +1,8 @@
+export const WEEKDAY_LUNCH = {
+  hours: '11:30 ~ 14:00',
+  lastCheckIn: '13:30',
+};
+
 export const REVIEW_KEYWORDS = [
   "친절하고 꼼꼼해요", 
   "치료 효과가 좋아요", 

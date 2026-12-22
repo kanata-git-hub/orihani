@@ -2,6 +2,7 @@ import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import BookingCTA from '../BookingCTA';
+import { WEEKDAY_LUNCH } from '../../constants/data';
 import DoctorImage from '../../프사 1대1.png';
 
 const fadeIn = {
@@ -41,7 +42,7 @@ export default function HeroSection({ onShowProfile, onShowPain }: { onShowProfi
         
         <motion.div 
           initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative h-[350px] md:h-[400px] lg:h-[500px] flex justify-center items-center mt-6 md:mt-0"
+          className="relative flex flex-col items-center mt-6 md:mt-0"
         >
           <div className="relative w-full max-w-[280px] md:max-w-md aspect-square rounded-full shadow-2xl overflow-hidden border-8 border-white bg-[#fff8ea]">
             <img src={DoctorImage} alt="오리한의원 대표원장" className="w-full h-full object-cover scale-110" 
@@ -56,16 +57,13 @@ export default function HeroSection({ onShowProfile, onShowPain }: { onShowProfi
             원장 소개 <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          <div className="absolute -bottom-2 -left-2 md:-bottom-4 md:-left-4 bg-white p-4 md:p-5 rounded-2xl md:rounded-3xl shadow-xl animate-bounce-slow border-2 border-accent">
-            <div className="flex items-center gap-3 md:gap-4">
-              <div className="bg-accent/20 p-2 md:p-3 rounded-full text-primary">
-                <span className="block w-6 h-6 md:w-8 md:h-8 font-bold text-center leading-[24px] md:leading-[32px]">✓</span>
-              </div>
-              <div>
-                <p className="text-lg md:text-xl font-bold text-primary">점심 진료 실시</p>
-                <p className="text-base md:text-lg text-primary/70">11:30 ~ 13:00</p>
-              </div>
-            </div>
+          <div className="relative -mt-10 md:-mt-14 w-full max-w-[280px] bg-white px-3 py-4 rounded-2xl md:rounded-3xl shadow-xl border-2 border-accent text-center text-primary break-keep">
+            <p className="text-lg md:text-xl font-bold">직장인을 위한 점심 진료</p>
+            <p className="text-2xl md:text-3xl font-bold tabular-nums">{WEEKDAY_LUNCH.hours}</p>
+            <p className="text-lg">오후 1시에도 진료합니다.</p>
+            <p className="mt-2 border-t border-accent/50 pt-2 text-base md:text-lg">
+              평일 점심 진료 접수 마감 <strong>{WEEKDAY_LUNCH.lastCheckIn}</strong>
+            </p>
           </div>
         </motion.div>
       </div>

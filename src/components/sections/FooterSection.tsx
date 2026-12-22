@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, MapPin, Car, Instagram, Youtube, Globe } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
+import { WEEKDAY_LUNCH } from '../../constants/data';
 import KakaoMap from '../KakaoMap';
 import DoctorImage from '../../프사 1대1.png';
 
@@ -68,11 +69,16 @@ export default function FooterSection() {
                 <span className="text-white font-bold text-right ml-4">10:00 - 19:30</span>
               </li>
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
-                <span className="text-accent font-bold bg-accent/20 px-2.5 md:px-3 py-1 rounded-lg text-base md:text-lg whitespace-nowrap">점심 진료 실시</span>
-                <span className="text-accent font-bold text-right ml-4">11:30 - 13:00</span>
+                <span className="text-accent font-bold bg-accent/20 px-2.5 md:px-3 py-1 rounded-lg text-base md:text-lg whitespace-nowrap">평일 점심 진료</span>
+                <span className="text-right ml-2 tabular-nums">
+                  <span className="block text-accent font-bold whitespace-nowrap">{WEEKDAY_LUNCH.hours}</span>
+                  <span className="block text-white/90 text-base md:text-lg whitespace-nowrap">
+                    접수 마감 <strong>{WEEKDAY_LUNCH.lastCheckIn}</strong>
+                  </span>
+                </span>
               </li>
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
-                <span className="text-white/90 font-bold bg-white/10 px-2.5 md:px-3 py-1 rounded-lg text-base md:text-lg whitespace-nowrap border border-white/20">점심시간</span>
+                <span className="text-white/90 font-bold bg-white/10 px-2.5 md:px-3 py-1 rounded-lg text-base md:text-lg whitespace-nowrap border border-white/20">휴게시간</span>
                 <span className="text-white/90 text-right ml-4">14:00 - 15:00</span>
               </li>
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
