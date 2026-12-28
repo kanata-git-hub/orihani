@@ -11,16 +11,17 @@ export default function SolutionPainSection() {
         <PainPointSection />
         <div>
           <div className="pain-treatment">
-            <h3>이렇게 진료합니다</h3>
-            <p>진찰 결과에 따라 침, 도침, 약침, 추나 중 어떤 치료가 적합한지 설명드립니다.</p>
-            <p><b>도침</b>은 끝이 납작한 특수침으로 굳은 조직을 풀어 주는 치료입니다.</p>
+            <h3>도침 치료</h3>
+            <p>끝이 납작한 특수침으로 통증 부위의 굳은 조직을 풀어 줍니다.</p>
+            <h3>추나 치료</h3>
+            <p>한의사가 손으로 근육과 관절을 밀고 당기며 움직임이 불편한 부위를 치료합니다.</p>
             <details>
               <summary>통증 변화 예시 보기</summary>
               <RecoveryChart type="pain" />
             </details>
           </div>
           <div className="care-actions">
-            <NaverCTA text="만성통증 예약" href={BOOKING.pain} placement="care_pain" className="care-button" />
+            <NaverCTA text="만성통증 치료 예약" href={BOOKING.pain} placement="care_pain" className="care-button" />
             <a href="tel:0537537797" className="care-phone">전화 문의</a>
           </div>
         </div>

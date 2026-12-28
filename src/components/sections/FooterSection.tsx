@@ -98,7 +98,7 @@ export default function FooterSection() {
           <p className="text-xl md:text-2xl text-primary/70 mb-8 md:mb-10 relative z-10 break-keep"><a href="tel:0537537797" className="font-bold">전화 문의 053-753-7797</a></p>
           <BookingCTA 
             className="w-full sm:w-auto px-3 md:px-12 py-4 md:py-6 text-xl md:text-2xl shadow-xl shadow-accent/30 hover:shadow-accent/50 relative z-10" 
-            text="네이버 진료 예약" 
+            text="네이버 예약하기" 
             showIcon={true}
           />
         </div>

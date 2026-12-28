@@ -7,7 +7,7 @@ const BookingContext = createContext<(() => void) | null>(null);
 const bookingOptions = [
   { title: '소화불량 한약', description: '오리속편탕', href: BOOKING.digestion },
   { title: '만성 피로 한약', description: '오리원기탕', href: BOOKING.fatigue },
-  { title: '만성통증 진료', description: '도침·추나', href: BOOKING.pain },
+  { title: '만성통증 치료', description: '도침·추나', href: BOOKING.pain },
   { title: '교통사고 치료', href: BOOKING.accident },
   { title: '다이어트 한약', href: BOOKING.diet },
   { title: '공진단', href: BOOKING.gongjindan },
@@ -63,8 +63,8 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         >
           <X aria-hidden="true" />
         </button>
-        <h2 id="booking-dialog-title">어떤 진료로<br />예약하시겠어요?</h2>
-        <p id="booking-dialog-description">진료를 선택하면 네이버 예약으로 이동합니다.</p>
+        <h2 id="booking-dialog-title">어떤 치료를<br />예약하시겠어요?</h2>
+        <p id="booking-dialog-description">항목을 선택하면 네이버 예약으로 이동합니다.</p>
         <div className="booking-options">
           {bookingOptions.map(({ title, description, href }) => (
             <a key={href} href={href} target="_blank" rel="noopener noreferrer" onClick={trackReservationClick} className="booking-option">
@@ -87,7 +87,7 @@ interface BookingCTAProps {
 
 export default function BookingCTA({
   className = '',
-  text = '진료 예약',
+  text = '치료 예약',
   showIcon = true,
 }: BookingCTAProps) {
   const openBooking = useContext(BookingContext);

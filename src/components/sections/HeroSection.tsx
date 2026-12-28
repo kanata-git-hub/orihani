@@ -10,10 +10,14 @@ export default function HeroSection({ onSelect }: { onSelect: (id: string) => vo
     <section className="hero" aria-labelledby="hero-title">
       <div className="care-shell hero-grid">
         <div className="hero-copy">
-          <p className="hero-label">소화불량, 피로, 만성통증 치료</p>
+          <p className="hero-label">
+            <span className="care-digestion">소화불량</span><span className="divider">·</span>
+            <span className="care-fatigue">피로</span><span className="divider">·</span>
+            <span className="care-pain">만성통증</span> 치료
+          </p>
           <h1 id="hero-title">치료받아도<br /><span>그때뿐인가요?</span></h1>
           <PrimaryCareSection onSelect={onSelect} />
-          <BookingCTA className="hero-booking" text="네이버 진료 예약" />
+          <BookingCTA className="hero-booking" text="네이버 예약하기" />
         </div>
         <div className="hero-side">
           <button className="hero-profile" type="button" onClick={() => onSelect('profile')}>

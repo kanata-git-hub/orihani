@@ -117,7 +117,7 @@ export default function App() {
       
       {/* Floating Bottom Right Button */}
       <BookingCTA
-        text="진료 예약"
+        text="치료 예약"
         className="desktop-booking fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 px-5 py-3 rounded-full shadow-2xl border-2 border-primary/10 text-base md:text-lg"
       />
     </div>
