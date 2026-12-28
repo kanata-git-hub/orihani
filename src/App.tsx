@@ -98,7 +98,7 @@ export default function App() {
         <HeroSection onSelect={scrollTo} />
         <SolutionInternalSection />
         <SolutionPainSection />
-        <div className="other-care care-shell">
+        <div className="care-shell">
           <SolutionAutoSection />
           <SolutionDietSection />
         </div>

@@ -8,7 +8,7 @@ const bookingOptions = [
   { title: '소화불량 한약', description: '오리속편탕', href: BOOKING.digestion },
   { title: '만성 피로 한약', description: '오리원기탕', href: BOOKING.fatigue },
   { title: '만성통증 치료', description: '도침·추나', href: BOOKING.pain },
-  { title: '교통사고 치료', href: BOOKING.accident },
+  { title: '교통사고 치료', description: '통증·동반 증상', href: BOOKING.accident },
   { title: '다이어트 한약', href: BOOKING.diet },
   { title: '공진단', href: BOOKING.gongjindan },
 ];

@@ -5,14 +5,29 @@ import { RecoveryChart } from '../CareGuide';
 
 export default function SolutionAutoSection() {
   return (
-    <section id="clinic-auto">
-      <h2>교통사고 치료</h2>
-      <p>목·허리 통증, 어지럼, 메스꺼움, 수면 불편 등 증상에 맞춰 침·약침·추나·한약으로 치료합니다.</p>
-      <details>
-        <summary>사고 후 통증 변화 예시 보기</summary>
-        <RecoveryChart type="accident" />
-      </details>
-      <NaverCTA text="교통사고 치료 예약" href={BOOKING.accident} placement="care_accident" className="care-button" />
+    <section id="clinic-auto" className="care-article" aria-labelledby="accident-title">
+      <div className="care-intro accident-intro">
+        <header>
+          <h2 id="accident-title">교통사고 후 <strong>통증·동반 증상 치료</strong></h2>
+          <h3>사고 직후엔 괜찮았는데 <span>다음 날 더 아프신가요?</span></h3>
+        </header>
+        <details>
+          <summary>사고 후 통증 변화 예시 보기</summary>
+          <RecoveryChart type="accident" />
+        </details>
+      </div>
+      <div>
+        <div className="pain-treatment">
+          <h3>목·어깨·허리 통증</h3>
+          <p>고개를 돌리거나 허리를 숙일 때 어디가 아픈지 살펴 침·약침·추나로 치료합니다.</p>
+          <h3>어지럼·메스꺼움·두근거림·불면</h3>
+          <p>증상에 맞춰 한약을 7일분씩 처방하고, 경과에 따라 복용 기간을 조절합니다.</p>
+        </div>
+        <div className="care-actions">
+          <NaverCTA text="교통사고 치료 예약" href={BOOKING.accident} placement="care_accident" className="care-button" showIcon={false} />
+          <a href="tel:0537537797" className="care-phone">전화 문의</a>
+        </div>
+      </div>
     </section>
   );
 }

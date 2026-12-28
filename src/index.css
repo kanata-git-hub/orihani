@@ -92,11 +92,13 @@ h1, h2, h3 {letter-spacing: -.045em; text-wrap: balance;}
   .care-shell {width: min(976px, 100% - 48px);}
 }
 
-/* Three priorities share the booking artwork's palette. */
+/* Match the navigation and treatment headings. */
 #clinic-digestion, [aria-controls="clinic-digestion"] {--care: #167064;}
 #clinic-fatigue, [aria-controls="clinic-fatigue"] {--care: #b65316;}
 #clinic-pain, [aria-controls="clinic-pain"] {--care: #a35c04;}
-.care-intro h2 strong, .other-care h2 {color: var(--care);}
+#clinic-auto, [aria-controls="clinic-auto"] {--care: #225d99;}
+#clinic-diet {--care: #a03564;}
+.care-intro h2 strong, #clinic-diet h2 {color: var(--care);}
 .hero {
   padding: calc(var(--anchor) + clamp(22px, 5vw, 50px)) 0 clamp(28px, 5vw, 54px);
   background: #fff;
@@ -182,7 +184,7 @@ h1, h2, h3 {letter-spacing: -.045em; text-wrap: balance;}
 
 /* Direct links from ads and the main menu land on the same treatment guides. */
 #clinic-internal {padding-top: clamp(24px, 4vw, 52px);}
-.care-article, .other-care section {
+.care-article, #clinic-diet {
   background: white;
   padding: clamp(16px, 3.5vw, 36px);
   border-radius: 22px;
@@ -206,7 +208,7 @@ h1, h2, h3 {letter-spacing: -.045em; text-wrap: balance;}
 .care-intro h2 strong {display: block; margin-top: 2px; font-size: clamp(29px, 8vw, 40px); font-weight: 900;}
 .care-intro h3 {font-size: clamp(1.25rem, 5.4vw, 1.5625rem); line-height: 1.4; font-weight: 800; margin-top: 10px;}
 .care-intro p {grid-column: 1 / -1;}
-.care-intro p, .pain-treatment p, .other-care p {line-height: 1.62; text-wrap: pretty;}
+.care-intro p, .pain-treatment p, #clinic-diet p {line-height: 1.62; text-wrap: pretty;}
 .care-offer, .pain-treatment {
   padding: clamp(14px, 3vw, 24px);
   background: #f8f7f2;
@@ -249,11 +251,10 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
 .care-legend span {display: flex; gap: 6px; align-items: center;}
 .care-legend i {width: 20px; border-top: 3px solid #21735d;}
 .care-legend i.dashed {border-top: 3px dashed #b94c2e;}
-.other-care {display: grid; gap: 20px; align-items: start;}
-.other-care h2 {font-size: clamp(25px, 4vw, 32px); font-weight: 900; margin-bottom: 12px;}
-.other-care .care-button {margin-top: 20px; width: 100%;}
-#clinic-auto {--care: #225d99;}
-#clinic-diet {--care: #a03564;}
+#clinic-auto .accident-intro {display: block;}
+#clinic-auto .pain-treatment h3 {font-size: clamp(1.1875rem, 5.5vw, 1.3125rem);}
+#clinic-diet h2 {font-size: clamp(25px, 4vw, 32px); font-weight: 900; margin-bottom: 12px;}
+#clinic-diet .care-button {margin-top: 20px; width: 100%;}
 @media (max-width: 359px) {
   .care-shell {width: calc(100% - 24px);}
   .care-article {padding: 14px 12px;}
@@ -268,15 +269,17 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
   .care-intro img, .doctor-duck {grid-column: 2; grid-row: 1 / 3;}
 }
 @media (min-width: 768px) {
-  .care-article, .other-care {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 44px);}
+  .care-article {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 44px);}
   .care-intro {grid-template-columns: 1fr; gap: 16px;}
   .care-intro img, .doctor-duck {aspect-ratio: 2.15; border-radius: 16px;}
   .care-intro h2 {font-size: 20px;}
   .care-intro h3 {margin-top: 8px;}
-  .care-intro p, .other-care p, .pain-treatment p {font-size: 1.25rem;}
-  .other-care section {display: flex; flex-direction: column;}
-  .other-care:not(:has(details[open])) section {align-self: stretch;}
-  .other-care p {flex: 1;}
+  .care-intro p, #clinic-diet p, .pain-treatment p {font-size: 1.25rem;}
+  #clinic-auto .pain-treatment {background: #f3f7fb;}
+  #clinic-auto .care-intro h2 strong {font-size: clamp(34px, 4.4vw, 40px);}
+  #clinic-auto .care-intro h3 {margin-top: 20px;}
+  #clinic-diet {display: grid; grid-template-columns: 1fr 32%; column-gap: 6%;}
+  #clinic-diet .care-button {grid-area: 1 / 2 / 3; align-self: center; margin: 0;}
 }
 @media (min-width: 768px) and (max-width: 919px) {
   .care-offer {padding: 16px 12px;}
@@ -322,7 +325,7 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
   padding: 8px clamp(10px, 3vw, 18px); border: 1px solid var(--line); border-radius: 12px;
   background: white; line-height: 1.4;
 }
-.booking-option:nth-child(-n+3) {background: #fff3d4; border-color: #e9cd82;}
+.booking-option:nth-child(-n+4) {background: #fff3d4; border-color: #e9cd82;}
 .booking-option:hover {background: #ffeab2;}
 .booking-option strong {flex: 1; font-size: clamp(1.125rem, 5vw, 1.25rem); font-weight: 800;}
 .booking-option span {font-size: 1.0625rem; color: #654c39; font-weight: 600;}
