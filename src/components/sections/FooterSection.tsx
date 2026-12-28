@@ -15,12 +15,12 @@ export default function FooterSection() {
                  onError={(e) => { e.currentTarget.style.display='none'; }} />
           </div>
           <h2 className="doctor-motto">
-            “이분이 나으시려면<br />내가 뭘 더 할 수 있을까?”
+            환자분께 맞는 방법으로<br />끝까지 치료하겠습니다.
           </h2>
           <p className="doctor-message">
             약침, 도침, 추나, 한약까지.<br />
-            <span>환자분께 맞는 방법으로</span>{' '}
-            <span>끝까지 치료하겠습니다.</span>
+            제가 아는 치료법을 두루 살펴<br />
+            지금 필요한 치료를 선택합니다.
           </p>
           <p className="text-xl md:text-2xl text-accent font-bold">대표원장 손영남</p>
 
