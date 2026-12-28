@@ -13,7 +13,7 @@ const guides = [
   },
   {
     id: 'fatigue', title: '만성 피로', name: '오리원기탕',
-    question: '퇴근하면 소파부터 찾으세요?',
+    question: <>퇴근하면 <span>소파부터 찾으세요?</span></>,
     copy: '퇴근 후에도 산책할 힘이 남도록, 수면과 소화 상태를 살피고 기력을 보충하는 오리원기탕을 처방합니다.',
     image: DeokIFatigue, alt: '잠에서 깨어도 피곤한 덕이',
   },
@@ -40,7 +40,7 @@ function HerbalOffer() {
           </div>
         ))}
       </dl>
-      <p className="herbal-terms">첫 15일과 첫 30일 혜택은 <span>각각 한 번씩 받을 수 있습니다.</span></p>
+      <p className="herbal-terms"><span>첫 15일과 첫 30일 혜택은</span> <span>각각 한 번씩 받을 수 있습니다.</span></p>
       <p className="care-note">일반 한약 기준 · 녹용 별도 · 진료 후 처방<br />치료 효과에는 개인차가 있습니다.</p>
     </div>
   );

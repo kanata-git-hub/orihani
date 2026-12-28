@@ -195,7 +195,7 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
 .herbal-prices > div:first-child strong {color: #ffeb9c;}
 .herbal-prices > div:last-child {padding-bottom: 0; font-size: .96em;}
 .herbal-terms {font-size: 16px; line-height: 1.55; font-weight: 750; text-wrap: balance;}
-.herbal-terms span {display: inline-block;}
+.herbal-terms span, .care-intro h3 span {display: inline-block;}
 .care-note, .care-chart figcaption {color: #685949; font-size: 14px; line-height: 1.6; margin-top: 8px; text-wrap: balance;}
 .care-actions {display: grid; grid-template-columns: 1.8fr 1fr; gap: 8px; margin-top: 14px;}
 .care-button, .care-phone {
@@ -241,10 +241,9 @@ summary {padding: 12px 0 4px; min-height: 44px; font-size: 16px; font-weight: 70
   .care-intro img {aspect-ratio: 2.15; border-radius: 16px;}
   .care-intro h2 {font-size: 20px;}
   .care-intro h3 {margin-top: 8px;}
-  .care-intro h3 span {display: inline-block;}
   .care-intro p, .other-care p, .pain-treatment p {font-size: 18px;}
   .other-care section {display: flex; flex-direction: column;}
-  .other-care section:not(:has(details[open])) {align-self: stretch;}
+  .other-care:not(:has(details[open])) section {align-self: stretch;}
   .other-care p {flex: 1;}
 }
 @media (min-width: 768px) and (max-width: 919px) {

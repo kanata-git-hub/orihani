@@ -8,7 +8,7 @@ import DoctorImage from '../../프사 1대1.png';
 export default function FooterSection() {
   return (
     <footer className="bg-primary text-[#fff8ea] pt-20 md:pt-28 pb-12 md:pb-16 border-t-8 border-accent">
-      <div className="max-w-5xl mx-auto px-4 md:px-6">
+      <div className="max-w-5xl mx-auto px-3 min-[360px]:px-4 md:px-6">
         <div id="profile" className="flex flex-col items-center text-center mb-16 md:mb-20 scroll-mt-24">
           <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-accent overflow-hidden mb-6 md:mb-8 bg-[#fefaf4] shadow-2xl">
             <img src={DoctorImage} alt="오원장님 프로필" className="w-full h-full object-cover" 
