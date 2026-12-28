@@ -1,71 +1,32 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ChevronRight, Clock3 } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
+import PrimaryCareSection from './PrimaryCareSection';
 import { WEEKDAY_LUNCH } from '../../constants/data';
 import DoctorImage from '../../프사 1대1.png';
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
-
-export default function HeroSection({ onShowProfile, onShowPain }: { onShowProfile: () => void; onShowPain: () => void }) {
+export default function HeroSection({ onSelect }: { onSelect: (id: string) => void }) {
   return (
-    <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 lg:pt-52 lg:pb-32 overflow-hidden bg-gradient-to-br from-[#fefaf4] via-white to-[#fff8ea]">
-      <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-10 md:gap-12 items-center">
-        <motion.div 
-          initial="hidden" animate="visible" variants={fadeIn}
-          className="flex flex-col items-start z-10"
-        >
-          <span className="inline-block px-4 py-1.5 md:px-5 md:py-2 mb-4 md:mb-6 text-lg md:text-xl font-bold text-primary bg-accent/30 rounded-full mt-8 md:mt-0">
-            동대구역 소화불량·피로 한약 진료
-          </span>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-primary mb-6 md:mb-8 break-keep">
-            소화제를 먹어도 또 체하나요?<br/>
-            <span className="relative inline-block mt-2">
-              <span className="absolute bottom-1 md:bottom-2 left-0 w-full h-3 md:h-4 bg-accent -z-10 opacity-70"></span>
-              푹 자도 계속 피곤한가요?
-            </span>
-          </h1>
-          <p className="text-xl md:text-2xl text-primary/80 mb-8 md:mb-10 max-w-lg leading-relaxed font-medium">
-            반복되는 소화불량·피로부터<br/>
-            오래된 근육·관절 통증까지.<br/>
-            증상과 몸 상태에 맞춰 진료합니다.
-          </p>
-          <BookingCTA className="px-8 py-4 md:px-10 md:py-5 text-xl md:text-2xl w-full sm:w-auto" text="소화불량·피로 진료 예약" />
-          <button type="button" onClick={onShowPain} className="hero-pain-link">
-            <span>만성통증 · 도침·약침 진료</span>
-            <ChevronRight aria-hidden="true" />
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="care-shell hero-grid">
+        <div className="hero-copy">
+          <p className="hero-label">소화불량, 피로, 만성통증 치료</p>
+          <h1 id="hero-title">치료받아도<br /><span>그때뿐인가요?</span></h1>
+          <PrimaryCareSection onSelect={onSelect} />
+          <BookingCTA className="hero-booking" text="네이버 진료 예약" />
+        </div>
+        <div className="hero-side">
+          <button className="hero-profile" type="button" onClick={() => onSelect('profile')}>
+            <img src={DoctorImage} alt="오리한의원 손영남 대표원장" width="400" height="400" fetchPriority="high" />
+            <span>원장 소개 <ChevronRight size={16} aria-hidden="true" /></span>
           </button>
-        </motion.div>
-        
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative flex flex-col items-center mt-6 md:mt-0"
-        >
-          <div className="relative w-full max-w-[280px] md:max-w-md aspect-square rounded-full shadow-2xl overflow-hidden border-8 border-white bg-[#fff8ea]">
-            <img src={DoctorImage} alt="오리한의원 대표원장" className="w-full h-full object-cover scale-110" 
-                 onError={(e) => { e.currentTarget.src = "https://via.placeholder.com/400x400/FFFBEB/D97706?text=Image+Not+Found"; }} />
+          <div className="lunch">
+            <p><Clock3 size={18} aria-hidden="true" /> 평일 점심 진료</p>
+            <strong>{WEEKDAY_LUNCH.hours}</strong>
+            <p>오후 1시에도 진료합니다.</p>
+            <p>접수 마감 <b>{WEEKDAY_LUNCH.lastCheckIn}</b></p>
           </div>
-          
-          <button
-            type="button"
-            onClick={onShowProfile}
-            className="absolute top-0 right-0 inline-flex items-center gap-1 min-h-[44px] px-4 py-2 rounded-full bg-white border border-primary/20 shadow-sm text-primary text-base md:text-lg font-bold hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          >
-            원장 소개 <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-
-          <div className="relative -mt-10 md:-mt-14 w-full max-w-[280px] bg-white px-3 py-4 rounded-2xl md:rounded-3xl shadow-xl border-2 border-accent text-center text-primary break-keep">
-            <p className="text-lg md:text-xl font-bold">직장인을 위한 점심 진료</p>
-            <p className="text-2xl md:text-3xl font-bold tabular-nums">{WEEKDAY_LUNCH.hours}</p>
-            <p className="text-lg">오후 1시에도 진료합니다.</p>
-            <p className="mt-2 border-t border-accent/50 pt-2 text-base md:text-lg">
-              평일 점심 진료 접수 마감 <strong>{WEEKDAY_LUNCH.lastCheckIn}</strong>
-            </p>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

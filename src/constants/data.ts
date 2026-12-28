@@ -18,12 +18,16 @@ export const NAV_LINKS = [
   { id: 'clinic-digestion', label: '소화불량' },
   { id: 'clinic-fatigue', label: '피로' },
   { id: 'clinic-pain', label: '만성통증' },
-  { id: 'clinic-diet', label: '다이어트' },
-  { id: 'clinic-auto', label: '교통사고' }
+  { id: 'clinic-auto', label: '교통사고' },
+  { id: 'clinic-diet', label: '다이어트' }
 ];
 
-export const CLINIC_PAIN_CARDS = [
-  "치료 받을 때만\n시원하고\n다음 날이면\n똑같아요",
-  "만성 피로에\n다이어트는\n요요만 계속\n반복되고...",
-  "매일 야근하는\n직장인이라\n병원 갈 시간도\n없어요."
-];
+const item = 'https://m.booking.naver.com/booking/16/bizes/1778377/items/';
+export const BOOKING = {
+  digestion: item + '8217161',
+  fatigue: item + '8217294',
+  pain: item + '8242320',
+  accident: item + '8242107',
+  diet: item + '8217472',
+  gongjindan: item + '8217309',
+};

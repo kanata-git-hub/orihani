@@ -1,198 +1,295 @@
-@font-face {
-  font-family: 'KyoboHandwriting';
-  src: url('./KyoboHandwriting2024psw.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
 @import "tailwindcss";
 
-@layer utilities {
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-}
-
 @theme {
-  --color-primary: #552c24;
+  --color-primary: #442d22;
   --color-accent: #ffcd4a;
-  --font-custom: 'KyoboHandwriting', sans-serif;
+  --font-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
+:root {
+  --green: #005b46;
+  --line: #e9dfd1;
+  --anchor: 122px;
+}
 body {
-  font-family: var(--font-custom);
-  font-size: 1.125rem; /* Base size + */
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+button, summary {cursor: pointer;}
+:focus-visible {outline: 3px solid #ab6a0a; outline-offset: 3px;}
+h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
+[id^="clinic-"], #profile, #info {scroll-margin-top: var(--anchor);}
+.care-shell {width: min(976px, 100% - 32px); margin-inline: auto;}
+.site-bar {padding: 8px 0;}
+.site-bar button {min-height: 42px; white-space: nowrap;}
+.site-bar .booking-trigger {box-shadow: none;}
+.clinic-nav {
+  display: grid;
+  grid-template-columns: 1fr .72fr 1fr 1fr 1fr;
+  gap: 4px;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 4px 8px 6px;
+}
+.clinic-nav button {
+  min-height: 42px;
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 8px;
+  background: #f8f5f1;
+}
+.clinic-nav button:hover {background: #ffefbd;}
+@media (max-width: 420px) {
+  .site-bar > div {padding: 0 12px;}
+  .site-bar > div > button, .site-bar > div > div {gap: 6px;}
+  .site-bar img {width: 32px; height: 32px;}
+  .site-bar span {font-size: clamp(16px, 4.8vw, 19px); font-weight: 800;}
+  .site-bar .booking-trigger {padding: 8px 11px; font-size: 14px;}
+  .site-bar button:not(.booking-trigger) svg {width: 15px;}
+}
+@media (min-width: 768px) {
+  :root {--anchor: 146px;}
+  .site-bar {padding: 10px 0;}
+  .clinic-nav {padding: 4px 24px 10px; gap: 10px; grid-template-columns: repeat(5, 1fr);}
+  .care-shell {width: min(976px, 100% - 48px);}
+}
+@media (max-width: 1340px) {
+  /* A fixed header always has a booking action. Keep the body unobstructed. */
+  .desktop-booking {display: none;}
 }
 
-/* Patient guides: readable text and full-width cards on small screens. */
-.care-section {padding:64px 0;scroll-margin-top:140px;font-family:var(--font-custom);font-size:17px;line-height:1.85;color:#49362e;background:#fffdf8;word-break:keep-all;overflow-wrap:anywhere;}
-.care-shell {width:calc(100% - 32px);max-width:1024px;margin:0 auto;}
-.care-heading {max-width:720px;margin:0 0 32px;}
-.care-heading h2 {font-family:var(--font-custom);font-size:clamp(30px,5vw,48px);font-weight:700;line-height:1.4;margin:8px 0 16px;}
-.care-section h3 {font-size:clamp(23px,3vw,30px);line-height:1.5;font-weight:750;margin:0 0 16px;}
-.care-section h4 {font-size:21px;line-height:1.5;font-weight:750;margin:0 0 10px;}
-.care-section p {margin:0 0 16px;}
-.care-section p:last-child {margin-bottom:0;}
-.care-section .care-eyebrow {font-size:15px;font-weight:750;letter-spacing:.02em;margin-bottom:8px;color:#7b5736;}
-.care-grid {display:grid;gap:32px;align-items:start;}
-.care-dark {background:#552c24;color:#fff9ee;}
-.care-dark .care-eyebrow,.care-dark h2 {color:#ffcd4a;}
-.care-treatment {margin:24px 0;padding:24px;border:1px solid #d5c3ad;border-radius:20px;background:#fff8ea;color:#49362e;}
-.care-treatment h4:not(:first-child) {margin-top:24px;}
-.care-dark .care-treatment {background:#40221e;color:#fff9ee;border-color:#82645c;}
-.care-dark .care-treatment h4 {color:#ffcd4a;}
-.care-highlight {border-radius:18px;padding:24px;background:#f7ecd3;color:#49362e;margin:24px 0;}
-.care-highlight strong {display:block;font-size:22px;line-height:1.5;margin-bottom:12px;}
-.care-article {background:white;border:1px solid #e9dfd1;border-radius:24px;padding:24px 16px;margin-top:32px;scroll-margin-top:140px;}
-.care-intro {display:grid;gap:24px;margin-bottom:24px;align-items:center;}
-.care-intro img {width:100%;height:auto;border-radius:16px;}
-.care-two-cards {display:grid;gap:16px;}
-.care-card {padding:24px;border-radius:18px;}
-.care-card strong {display:block;padding-top:16px;margin-top:16px;border-top:1px solid currentColor;font-size:19px;line-height:1.6;}
-.care-peach {background:#fbede5;color:#81402b;}
-.care-mint {background:#e9f2ed;color:#235b49;}
-.care-blue {background:#e8f0fa;color:#315d80;}
-.care-callout {padding:24px 0;}
-.care-offer {margin-top:24px;padding:24px 20px;border-radius:20px;background:#fff3d4;}
-.care-internal .care-heading {margin:0;}
-.care-internal .care-heading h2 {margin:0;font-size:clamp(22px,3.2vw,34px);}
-.care-internal .care-heading strong {color:#235b49;font-size:clamp(31px,5vw,52px);}
-.care-internal h3,.care-internal h4,.herbal-goal strong {text-wrap:balance;}
-.care-internal h3 span,.herbal-goal strong span,.herbal-terms span {display:inline-block;}
-.care-internal .care-card {text-align:center;}
-.herbal-goal {background:#f4f7ef;border-left:4px solid #396d58;line-height:1.65;}
-.herbal-goal strong {margin-bottom:6px;color:#235b49;}
-.herbal-goal b {color:#235b49;}
-.care-offer h3 {font-size:22px;}
-.herbal-prices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 16px;padding:14px 0;text-align:center;border-block:1px solid #e7d4a7;line-height:1.4;}
-.herbal-prices div + div {border-left:1px solid #d7be88;}
-.herbal-prices dt {font-size:21px;font-weight:700;}
-.herbal-prices dd {margin:0;color:#705e50;font-size:16px;}
-.herbal-prices strong {display:block;margin:2px 0 4px;color:#a94328;font-size:clamp(28px,5vw,36px);}
-.care-section .care-note {font-size:15px;line-height:1.75;color:#705e50;}
-.care-chart {margin:20px 0 0;padding:16px 8px 20px;background:#fffdf8;border-radius:20px;color:#49362e;}
-.care-chart img {width:100%;max-width:480px;height:auto;display:block;margin:auto;}
-.care-chart figcaption {font-size:14px;line-height:1.75;padding:4px 12px 0;color:#6c5b4e;}
-.care-legend {display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 12px 10px;font-size:15px;line-height:1.6;}
-.care-legend span {display:flex;gap:8px;align-items:center;}
-.care-legend i {width:24px;border-top:3px solid #21735d;display:inline-block;}
-.care-legend i.dashed {border-top:3px dashed #b94c2e;}
-.care-actions {display:flex;flex-direction:column;gap:12px;margin-top:24px;}
-.care-button,.care-phone {min-height:52px;padding:14px 20px;font-size:17px;text-align:center;line-height:1.5;}
-.care-button svg {flex-shrink:0;}
-.care-phone {border:1px solid #bca58e;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;}
-.care-visit {display:grid;gap:20px;padding:24px;background:#552c24;color:#fff9ee;border-radius:20px;margin-top:28px;}
-.care-section a:focus-visible {outline:3px solid #d59a16;outline-offset:4px;}
-@media(min-width:640px) {.care-shell{width:calc(100% - 48px)}.care-two-cards{grid-template-columns:1fr 1fr}.care-article{padding:32px}.care-actions{flex-direction:row}.care-actions .care-button{flex:1}.care-intro{grid-template-columns:.85fr 1fr}.care-visit{grid-template-columns:1fr auto;align-items:center}.care-offer{padding:28px}}
-@media(min-width:900px) {.care-section{padding:88px 0;font-size:18px}.care-grid{grid-template-columns:1fr 1fr;gap:40px}.care-article{padding:40px}.care-heading{margin-bottom:40px}}
-@media(max-width:420px) {header.fixed>div:first-child>div{gap:8px;padding-left:12px;padding-right:12px}header.fixed>div:first-child>div>button{gap:6px}header.fixed>div:first-child>div>button img{width:30px;height:30px}header.fixed>div:first-child>div>button span{font-size:18px}header.fixed>div:first-child>div>div{gap:8px}header.fixed>div:first-child>div>div>a{padding:8px 10px;font-size:14px}header.fixed>div:first-child>div>div>button{font-size:12px}}
-@media(prefers-reduced-motion:reduce) {*{scroll-behavior:auto!important}}
-
-/* Compact mobile guides: preserve copy, typeface and always-visible content. */
-@media (max-width: 639px) {
-  .care-section {padding:32px 0;line-height:1.65;}
-  .care-shell {width:calc(100% - 24px);}
-  .care-heading {margin:0 0 18px;}
-  .care-heading h2 {font-size:28px;line-height:1.35;margin:0;}
-  .care-section h3 {font-size:22px;line-height:1.4;margin-bottom:12px;}
-  .care-section h4 {line-height:1.4;margin-bottom:10px;}
-  .care-section p {margin-bottom:10px;}
-  .care-grid {gap:16px;}
-  .care-article {padding:16px 12px;margin-top:20px;border-radius:20px;}
-  .care-article:first-child {margin-top:0;}
-  .care-intro {grid-template-columns:minmax(0,1fr) 104px;gap:12px;margin-bottom:20px;}
-  .care-intro img {grid-column:2;grid-row:1;width:104px;height:104px;object-fit:cover;border-radius:14px;}
-  .care-intro .care-heading {grid-column:1;grid-row:1;margin:0;min-width:0;}
-  .care-intro h2 {font-size:26px;line-height:1.35;}
-  .care-intro .care-heading p {margin:8px 0 0;}
-  .care-two-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-  .care-card {padding:14px 12px;border-radius:14px;min-width:0;}
-  .care-card strong {margin-top:10px;padding-top:10px;font-size:19px;line-height:1.5;}
-  .care-highlight {padding:14px;margin:16px 0;border-radius:14px;}
-  .care-highlight strong {font-size:21px;line-height:1.4;margin-bottom:6px;}
-  .care-highlight strong:last-child {margin-bottom:0;}
-  .care-treatment {margin:16px 0;padding:14px;border-radius:14px;}
-  .care-treatment h3:last-child {margin-bottom:0;}
-  .care-section .care-note {line-height:1.6;margin-bottom:10px;}
-  .care-offer {padding:14px;margin-top:14px;border-radius:16px;}
-  .care-offer p {margin-bottom:6px;}
-  .care-internal .care-card {padding:14px 6px;}
-  .care-internal .care-card h4 {font-size:clamp(17px,5vw,20px);}
-  .care-internal .care-card p {font-size:clamp(15px,4.4vw,17px);}
-  .herbal-prices {margin-bottom:12px;padding:10px 0;}
-  .care-offer .care-note {margin:8px 0 0;}
-  .care-actions {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;margin-top:14px;}
-  .care-actions>.care-button:only-child {grid-column:1/-1;}
-  .care-button,.care-phone {min-width:0;min-height:48px;padding:10px 8px;line-height:1.4;}
-  .care-button svg {width:18px;height:18px;}
-  .care-dark .care-grid>div:first-child {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center;}
-  .care-dark .care-grid>div:first-child>h3 {font-size:21px;margin:0;}
-  .care-dark .care-treatment {margin:0;padding:12px;}
-  .care-dark .care-treatment h3 {font-size:21px;}
-  .care-dark .care-highlight {grid-column:1/-1;margin:0;}
-  .care-chart {margin-top:12px;padding:12px 8px;border-radius:16px;}
-  .care-chart img {max-width:300px;}
-  .care-legend {padding:0 4px 8px;gap:4px 14px;}
-  .care-chart figcaption {padding:4px 4px 0;}
-  .care-auto .care-grid>div:first-child>h3 {margin-bottom:6px;}
-  .care-auto .care-grid>div:first-child>p {margin-bottom:0;}
-  .care-auto-treatments {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;text-align:center;margin-bottom:0;}
-  .care-auto-treatments h3 {grid-column:1/-1;text-align:left;margin-bottom:6px;}
-  .care-auto-treatments h4 {margin:0!important;grid-row:2;}
-  .care-auto-treatments p {margin:0;grid-row:3;}
-  .care-auto-treatments h4:nth-of-type(1),.care-auto-treatments p:nth-of-type(1) {grid-column:1;}
-  .care-auto-treatments h4:nth-of-type(2),.care-auto-treatments p:nth-of-type(2) {grid-column:2;}
-  .care-auto-treatments h4:nth-of-type(3),.care-auto-treatments p:nth-of-type(3) {grid-column:3;}
+/* The same three treatments are visible before opening the booking dialog. */
+.hero {
+  padding: calc(var(--anchor) + clamp(16px, 3.5vw, 54px)) 0 clamp(32px, 5vw, 72px);
+  background: linear-gradient(120deg, #fffaf0, white 55%, #fff5dd);
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {display: grid; align-items: center; gap: 26px; text-align: center;}
+.hero-copy {width: 100%; max-width: 480px; margin: auto;}
+.hero-label {
+  color: var(--green);
+  font-size: clamp(17px, 5vw, 24px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.hero h1 {
+  margin: 12px 0 24px;
+  font-size: clamp(39px, 11.8vw, 62px);
+  font-weight: 900;
+  line-height: 1.16;
+}
+.hero h1 span {
+  color: var(--green);
+  background: linear-gradient(transparent 77%, #ffe698 77%, #ffe698 94%, transparent 94%);
+}
+.primary-care-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #57300c08;
+}
+.primary-care-options button {
+  position: relative;
+  padding: 12px 0 8px;
+  line-height: 1.45;
+  white-space: nowrap;
+  border-radius: 16px;
+}
+.primary-care-options button + button::before {
+  content: ''; position: absolute; left: 0; top: 18%; height: 64%; border-left: 1px solid var(--line);
+}
+.primary-care-options button:hover {background: #fff9ec;}
+.primary-care-options strong {display: block; font-size: clamp(17px, 4.8vw, 21px); font-weight: 800;}
+.primary-care-options span {display: block; font-weight: 700; font-size: clamp(15px, 4.3vw, 18px);}
+.primary-care-options svg {margin: 4px auto 0; width: 18px; height: 18px; color: #867363;}
+.primary-care-options button:first-child span, #clinic-digestion {--care: #12695e;}
+.primary-care-options button:nth-child(2) span, #clinic-fatigue {--care: #ae4c11;}
+.primary-care-options button:last-child span, #clinic-pain {--care: #935304;}
+.primary-care-options span, .care-intro h2 strong, .other-care h2 {color: var(--care);}
+.hero-booking {
+  width: 100%; min-height: 54px; margin-top: 14px; font-size: 19px; font-weight: 800;
+  box-shadow: 0 5px 14px #cf880f20;
+}
+.hero-side {
+  display: flex; justify-content: center; align-items: center;
+  gap: clamp(10px, 4vw, 32px);
+}
+.hero-profile {display: grid; justify-items: center; width: min(37vw, 194px); flex: none;}
+.hero-profile img {
+  width: 100%; aspect-ratio: 1; border-radius: 50%; border: 4px solid white;
+  box-shadow: 0 8px 32px #45290b14; object-fit: cover; background: #f6f6f6;
+}
+.hero-profile span {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 38px; margin-top: -16px; padding: 5px 10px; z-index: 1;
+  background: white; border: 1px solid var(--line); border-radius: 30px;
+  font-size: 14px; font-weight: 700;
+}
+.hero-profile:hover span {background: #fff3d4;}
+.lunch {text-align: center; font-size: clamp(14px, 3.9vw, 17px); line-height: 1.6;}
+.lunch p:first-child {display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 1.1em; font-weight: 800;}
+.lunch strong {display: block; font-size: clamp(21px, 6.4vw, 30px); font-weight: 900; color: var(--green); white-space: nowrap;}
+.lunch p:last-child {margin-top: 6px; padding-top: 6px; border-top: 1px solid #e3d5bb;}
+@media (min-width: 768px) {
+  .hero-grid {grid-template-columns: 1.12fr 1fr; gap: 5%; text-align: left;}
+  .hero h1 {font-size: clamp(48px, 6.4vw, 68px); margin: 16px 0 32px;}
+  .hero-side {position: relative; flex-direction: column; gap: 0;}
+  .hero-profile {width: min(100%, 365px);}
+  .hero-profile img {border-width: 7px;}
+  .hero-profile span {position: absolute; top: 0; right: 0; font-size: 16px; min-height: 44px; margin: 0; padding: 8px 16px;}
+  .lunch {
+    position: relative; margin-top: -60px; width: min(100%, 300px); padding: 14px 18px;
+    background: white; box-shadow: 0 8px 28px #45290b14; border-radius: 20px; border: 2px solid var(--color-accent);
+  }
+  .hero-booking {margin-top: 20px; min-height: 62px; font-size: 21px;}
+  .primary-care-options button {padding: 15px 0 10px;}
 }
 
-/* Both guides have direct booking actions. Leave their prices unobstructed. */
-@media (max-width: 1360px) {
-  .care-internal[data-in-view="true"] ~ .booking-trigger.fixed {visibility:hidden;transition:none;}
+/* Direct links from ads and the main menu land on the same treatment guides. */
+#clinic-internal {padding-top: clamp(24px, 4vw, 52px);}
+.care-article, .other-care section {
+  background: white;
+  padding: clamp(16px, 3.5vw, 36px);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  color: #3d3027;
 }
+.care-article {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.care-intro {display: grid; align-items: center; gap: 14px 10px; grid-template-columns: minmax(0, 1fr) 32%;}
+.care-intro img {aspect-ratio: 1; width: 100%; height: auto; object-fit: cover; border-radius: 14px;}
+#clinic-pain .care-intro img {object-fit: contain;}
+.care-intro h2 {font-size: 17px; font-weight: 750; line-height: 1.35;}
+.care-intro h2 strong {display: block; margin-top: 2px; font-size: clamp(29px, 8vw, 40px); font-weight: 900;}
+.care-intro h3 {font-size: clamp(19px, 4.6vw, 25px); line-height: 1.4; font-weight: 800; margin-top: 10px;}
+.care-intro p {grid-column: 1 / -1;}
+.care-intro p, .pain-treatment p, .other-care p {line-height: 1.72; text-wrap: pretty;}
+.care-offer, .pain-treatment {
+  padding: clamp(14px, 3vw, 24px);
+  background: #f8f7f2;
+  text-align: center;
+  border-radius: 16px;
+}
+.care-offer h3 {font-size: 24px; color: var(--green); font-weight: 900; line-height: 1.25;}
+.care-offer h3 strong {font-size: clamp(32px, 7vw, 42px); color: #b2391a; font-weight: 900;}
+.herbal-prices {margin: 12px 0; font-size: clamp(15px, 4.3vw, 19px); line-height: 1.5; letter-spacing: -.04em;}
+.herbal-prices > div {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap;
+  padding: 9px clamp(8px, 3vw, 20px); font-weight: 800; border-radius: 10px;
+}
+.herbal-prices > div:first-child {background: var(--green); color: white;}
+.herbal-prices dd {display: flex; align-items: center; gap: clamp(5px, 1.65vw, 13px);}
+.herbal-prices s {font-size: .94em; font-weight: 500; opacity: .85;}
+.herbal-prices strong {font-size: 1.23em; font-weight: 900;}
+.herbal-prices > div:first-child strong {color: #ffeb9c;}
+.herbal-prices > div:last-child {padding-bottom: 0; font-size: .96em;}
+.herbal-terms {font-size: 16px; line-height: 1.55; font-weight: 750; text-wrap: balance;}
+.herbal-terms span {display: inline-block;}
+.care-note, .care-chart figcaption {color: #685949; font-size: 14px; line-height: 1.6; margin-top: 8px; text-wrap: balance;}
+.care-actions {display: grid; grid-template-columns: 1.8fr 1fr; gap: 8px; margin-top: 14px;}
+.care-button, .care-phone {
+  display: flex; align-items: center; justify-content: center; padding: 10px 4px;
+  min-height: 50px; border-radius: 12px; font-size: clamp(16px, 4.4vw, 18px);
+  font-weight: 750; line-height: 1.4; box-shadow: none;
+}
+.care-phone {border: 1px solid #c5b098;}
+.care-button svg {width: 20px; height: 20px; flex-shrink: 0;}
+.care-button:hover, .booking-trigger:hover {scale: 1;}
+.care-phone:hover {background: #fff9ec;}
+.pain-treatment {background: #fcf5e7; text-align: left;}
+.pain-treatment h3 {font-size: 23px; color: var(--care); font-weight: 850;}
+.pain-treatment p {margin-top: 8px;}
+details {margin-top: 16px; border-top: 1px solid var(--line);}
+summary {padding: 12px 0 4px; min-height: 44px; font-size: 16px; font-weight: 700; color: var(--care);}
+.care-chart {margin-top: 8px; padding: 12px 6px; border-radius: 14px; background: #fffdf8;}
+.care-legend {display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 4px 8px; font-size: 14px; line-height: 1.6;}
+.care-legend span {display: flex; gap: 6px; align-items: center;}
+.care-legend i {width: 20px; border-top: 3px solid #21735d;}
+.care-legend i.dashed {border-top: 3px dashed #b94c2e;}
+.other-care {display: grid; gap: 20px; align-items: start;}
+.other-care h2 {font-size: clamp(25px, 4vw, 32px); font-weight: 900;}
+.other-care h3 {margin: 4px 0 10px; font-size: 21px; font-weight: 800;}
+.other-care .care-button {margin-top: 20px; width: 100%;}
+#clinic-auto {--care: #225d99;}
+#clinic-diet {--care: #a03564;}
 @media (max-width: 359px) {
-  .care-internal .care-actions {grid-template-columns:minmax(0,1fr);}
-  .care-internal .herbal-goal strong {font-size:19px;}
+  .care-shell {width: calc(100% - 24px);}
+  .care-article {padding: 14px;}
+  .care-offer {padding: 12px 8px;}
+  .care-intro h2 strong {font-size: 28px;}
+  .herbal-prices > div {padding-inline: 8px;}
+}
+@media (min-width: 540px) and (max-width: 767px) {
+  .care-intro {gap: 8px 20px; grid-template-columns: minmax(0, 1fr) 35%;}
+  .care-intro p {grid-column: 1;}
+  .care-intro img {grid-column: 2; grid-row: 1 / 3;}
+}
+@media (min-width: 768px) {
+  .care-article, .other-care {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 44px);}
+  .care-intro {grid-template-columns: 1fr; gap: 16px;}
+  .care-intro img {aspect-ratio: 2.15; border-radius: 16px;}
+  .care-intro h2 {font-size: 20px;}
+  .care-intro h3 {margin-top: 8px;}
+  .care-intro h3 span {display: inline-block;}
+  .care-intro p, .other-care p, .pain-treatment p {font-size: 18px;}
+  .other-care section {display: flex; flex-direction: column;}
+  .other-care section:not(:has(details[open])) {align-self: stretch;}
+  .other-care p {flex: 1;}
+}
+@media (min-width: 768px) and (max-width: 919px) {
+  .care-offer {padding: 16px 12px;}
+  .herbal-prices > div {padding-inline: 10px;}
+  .herbal-prices {font-size: 17px;}
+  .herbal-prices dd {gap: 7px;}
+  .care-button, .care-phone {font-size: 16px;}
 }
 
-/* One-row clinic navigation at phone widths. */
-.clinic-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:1024px;margin:0 auto;padding:4px 8px;}
-.clinic-nav button {min-width:0;min-height:40px;padding:8px 2px;border-radius:999px;background:rgb(85 44 36 / .05);color:var(--color-primary);font-family:inherit;font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap;cursor:pointer;transition:background-color .15s;}
-.clinic-nav button:hover {background:rgb(255 205 74 / .3);}
-.clinic-nav button:focus-visible {outline:2px solid var(--color-primary);outline-offset:2px;}
-@media(min-width:640px) {.clinic-nav{display:flex;gap:8px;padding:8px 24px}.clinic-nav button{padding:8px 18px;}}
-
-/* Shared reservation choices keep ad visitors on the right booking path. */
-.hero-pain-link {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:410px;min-height:56px;margin-top:12px;padding:12px 20px;border:1px solid #bca58e;border-radius:12px;background:#fffdf8;color:var(--color-primary);font-size:21px;font-weight:700;line-height:1.5;cursor:pointer;}
-.hero-pain-link:hover {background:#fff3d4;}
-.hero-pain-link svg {width:22px;height:22px;flex-shrink:0;}
-.hero-pain-link:focus-visible,.primary-care button:focus-visible {outline:3px solid var(--color-primary);outline-offset:4px;}
-.primary-care {padding:32px 24px 40px;background:#fff8ea;border-top:1px solid #e9dfd1;border-bottom:1px solid #e9dfd1;color:var(--color-primary);}
-.primary-care-shell {max-width:976px;margin:0 auto;}
-.primary-care h2 {margin:0 0 20px;font-size:28px;font-weight:700;line-height:1.4;}
-.primary-care-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
-.primary-care-options button {display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:20px 8px;border:1px solid #e2cfad;border-radius:16px;background:white;cursor:pointer;}
-.primary-care-options button:hover {background:#fff3d4;border-color:#bca58e;}
-.primary-care-options strong {font-size:24px;line-height:1.4;white-space:nowrap;}
-.primary-care-options span {font-size:18px;line-height:1.5;color:#705e50;}
-.primary-care-options svg {width:20px;height:20px;margin-top:4px;}
-@media(max-width:420px) {.primary-care{padding:28px 16px 32px}.primary-care-options{gap:8px}.primary-care-options strong{font-size:21px}.primary-care-options span{font-size:17px}.primary-care-options button{padding:16px 4px}.hero-pain-link{font-size:20px}}
-.booking-trigger {cursor:pointer;}
-.booking-trigger:focus-visible {outline:3px solid var(--color-primary);outline-offset:4px;}
-.booking-dialog {position:fixed;inset:0;margin:auto;width:calc(100% - 32px);max-width:460px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:32px 24px 24px;border:1px solid #e9dfd1;border-radius:24px;background:#fffdf8;color:var(--color-primary);font-family:var(--font-custom);box-shadow:0 24px 80px rgb(37 23 18 / .25);word-break:keep-all;}
-.booking-dialog::backdrop {background:rgb(37 23 18 / .5);}
-.booking-dialog h2 {margin:0 36px 12px 0;font-size:30px;font-weight:700;line-height:1.35;}
-.booking-dialog>p {margin:0 0 24px;font-size:17px;line-height:1.6;color:#705e50;}
-.booking-close {position:absolute;right:12px;top:12px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--color-primary);cursor:pointer;}
-.booking-close:hover {background:#f7ecd3;}
-.booking-options {display:grid;grid-auto-rows:1fr;gap:12px;}
-.booking-option {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:88px;padding:18px;border:1px solid #e9cd82;border-radius:16px;background:#fff3d4;}
-.booking-option:hover {background:#ffeab2;}
-.booking-option strong {display:block;font-size:23px;font-weight:700;line-height:1.4;}
-.booking-option span span {display:block;margin-top:4px;font-size:17px;line-height:1.5;color:#705e50;}
-.booking-option>svg {width:22px;height:22px;flex-shrink:0;}
-.booking-dialog a:focus-visible,.booking-dialog button:focus-visible {outline:3px solid #a26d00;outline-offset:3px;}
-@media(max-width:420px) {header.fixed>div:first-child>div>div>.booking-trigger{padding:8px 10px;font-size:14px}.booking-dialog{padding:28px 18px 20px}.booking-dialog h2{font-size:28px}.booking-option{padding:16px 14px}.booking-option strong{font-size:22px}}
+/* Six destinations fit on small phones; short landscape windows can scroll. */
+.booking-dialog {
+  position: fixed; inset: 0; margin: auto; padding: clamp(16px, 5vw, 28px);
+  width: min(440px, 100% - 24px); max-height: calc(100dvh - 24px); max-width: none;
+  overflow-y: auto; overscroll-behavior: contain;
+  color: var(--color-primary); background: #fffdf8;
+  border-radius: 22px; box-shadow: 0 24px 80px #25171240;
+}
+.booking-dialog::backdrop {background: rgb(37 23 18 / .5);}
+.booking-dialog h2 {font-size: clamp(24px, 7vw, 30px); font-weight: 900; line-height: 1.25;}
+.booking-dialog > p {margin: 10px 0 16px; font-size: 15px; color: #685949; text-wrap: pretty;}
+.booking-close {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+}
+.booking-close:hover {background: #f7ecd3;}
+.booking-options {display: grid; gap: 8px;}
+.booking-option {
+  display: flex; align-items: center; gap: 6px;
+  min-height: clamp(52px, 8dvh, 68px);
+  padding: 8px clamp(10px, 3vw, 18px); border: 1px solid var(--line); border-radius: 12px;
+  background: white; line-height: 1.4;
+}
+.booking-option:nth-child(-n+3) {background: #fff3d4; border-color: #e9cd82;}
+.booking-option:hover {background: #ffeab2;}
+.booking-option strong {flex: 1; font-size: clamp(16px, 4.6vw, 19px); font-weight: 800;}
+.booking-option span {font-size: clamp(14px, 3.9vw, 16px); color: #654c39; font-weight: 600;}
+.booking-option svg {width: 18px; height: 18px; flex-shrink: 0;}
+@media (max-height: 640px) {
+  .booking-dialog {padding-block: 14px;}
+  .booking-dialog h2 {font-size: 23px;}
+  .booking-dialog > p {margin: 6px 0 10px; font-size: 14px;}
+  .booking-option {min-height: 48px;}
+  .booking-options {gap: 6px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {scroll-behavior: auto !important; transition: none !important;}
+}

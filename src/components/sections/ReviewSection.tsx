@@ -7,8 +7,7 @@ export default function ReviewSection() {
     <section className="py-16 md:py-28 bg-white overflow-hidden">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">환자분들의 생생한 후기</h2>
-          <p className="text-lg md:text-xl text-primary/70">네이버 예약 평점으로 증명하는 바른 진료</p>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">네이버 방문자 리뷰</h2>
         </div>
         
         <div className="flex flex-wrap justify-center gap-3 md:gap-4 mb-10 md:mb-16">

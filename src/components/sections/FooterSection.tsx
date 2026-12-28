@@ -8,13 +8,13 @@ import DoctorImage from '../../프사 1대1.png';
 export default function FooterSection() {
   return (
     <footer className="bg-primary text-[#fff8ea] pt-20 md:pt-28 pb-12 md:pb-16 border-t-8 border-accent">
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-5xl mx-auto px-4 md:px-6">
         <div id="profile" className="flex flex-col items-center text-center mb-16 md:mb-20 scroll-mt-24">
           <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-accent overflow-hidden mb-6 md:mb-8 bg-[#fefaf4] shadow-2xl">
             <img src={DoctorImage} alt="오원장님 프로필" className="w-full h-full object-cover" 
                  onError={(e) => { e.currentTarget.style.display='none'; }} />
           </div>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white max-w-3xl leading-relaxed mb-4 md:mb-6 break-keep">
+          <h2 className="text-[clamp(20px,6vw,24px)] md:text-3xl lg:text-4xl font-bold text-white max-w-3xl leading-relaxed mb-4 md:mb-6 break-keep">
             "과장하지 않고,<br/>환자분의 오늘과 내일을 잇는<br/>바른 진료를 약속합니다."
           </h2>
           <p className="text-xl md:text-2xl text-accent font-bold mt-2 md:mt-4 mb-8 md:mb-10">- 대표원장 손 영 남 올림 -</p>
@@ -42,7 +42,7 @@ export default function FooterSection() {
               <MapPin className="w-6 h-6 md:w-8 md:h-8 text-accent" /> 오시는 길
             </h3>
             <p className="text-xl md:text-2xl text-white mb-2 md:mb-3">대구 동구 동대구로 445, 2층</p>
-            <p className="text-lg md:text-xl text-white/50 mb-4 md:mb-6 break-keep">(영남일보 동대구역 방면 옆 건물)</p>
+            <p className="text-lg md:text-xl text-white/80 mb-4 md:mb-6 break-keep">(영남일보 동대구역 방면 옆 건물)</p>
             <KakaoMap />
             <a 
               href="https://naver.me/FzsJSH0h"
@@ -55,7 +55,7 @@ export default function FooterSection() {
             </a>
             <div className="flex items-start gap-3 md:gap-4 bg-white/10 p-5 md:p-6 rounded-2xl border border-white/10">
               <Car className="w-6 h-6 md:w-8 h-8 text-accent shrink-0" />
-              <p className="text-base md:text-lg leading-relaxed text-white/90 break-keep">건물 뒷편 넓은 <strong>전용 주차장</strong> 무료 이용 가능</p>
+              <p className="text-base md:text-lg leading-relaxed text-white/90 break-keep">건물 뒤편 넓은 <strong>전용 주차장</strong> 무료 이용 가능</p>
             </div>
           </div>
           
@@ -86,19 +86,19 @@ export default function FooterSection() {
                 <span className="text-accent font-bold text-right ml-4">10:00 - 14:00</span>
               </li>
               <li className="flex justify-between pt-3 md:pt-4 items-center">
-                <span className="text-red-400">일요일 / 공휴일</span>
-                <span className="text-red-400 font-bold text-right ml-4">휴진</span>
+                <span className="text-red-300">일요일 / 공휴일</span>
+                <span className="text-red-300 font-bold text-right ml-4">휴진</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="bg-[#fff8ea] rounded-[2rem] md:rounded-[3rem] p-8 md:p-10 lg:p-16 text-center border-4 border-accent shadow-2xl relative overflow-hidden">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4 md:mb-6 relative z-10 break-keep">또 아프고, 또 체하고, 또 지친다면.</h2>
-          <p className="text-xl md:text-2xl text-primary/70 mb-8 md:mb-10 relative z-10 break-keep">참고 버티는 일상, 이제 치료를 시작하세요.</p>
+        <div className="bg-[#fff8ea] rounded-[2rem] md:rounded-[3rem] p-5 md:p-10 lg:p-16 text-center border-4 border-accent shadow-2xl relative overflow-hidden">
+          <h2 className="text-[clamp(19px,5.9vw,30px)] md:text-4xl lg:text-5xl font-bold text-primary mb-4 md:mb-6 relative z-10 break-keep">자주 체하고, 늘 피곤하고,<br />통증이 반복되나요?</h2>
+          <p className="text-xl md:text-2xl text-primary/70 mb-8 md:mb-10 relative z-10 break-keep"><a href="tel:0537537797" className="font-bold">전화 문의 053-753-7797</a></p>
           <BookingCTA 
-            className="w-full sm:w-auto px-8 md:px-12 py-4 md:py-6 text-xl md:text-2xl shadow-xl shadow-accent/30 hover:shadow-accent/50 relative z-10" 
-            text="진료 선택하고 예약하기" 
+            className="w-full sm:w-auto px-3 md:px-12 py-4 md:py-6 text-xl md:text-2xl shadow-xl shadow-accent/30 hover:shadow-accent/50 relative z-10" 
+            text="네이버 진료 예약" 
             showIcon={true}
           />
         </div>
@@ -119,7 +119,7 @@ export default function FooterSection() {
             </a>
           </div>
 
-          <div className="text-center text-white/40 text-base md:text-lg">
+          <div className="text-center text-white/75 text-base md:text-lg">
             <p>© {new Date().getFullYear()} 오리한의원. All rights reserved.</p>
             <p className="mt-3 md:mt-4 text-sm md:text-base break-keep">본 페이지의 모든 내용은 의료법을 준수하여 작성되었습니다.<br className="hidden md:block"/>환자 개인의 체질과 상태에 따라 치료 결과가 다를 수 있으며, 시술 전 원장님과의 1:1 상담이 필수입니다.</p>
           </div>

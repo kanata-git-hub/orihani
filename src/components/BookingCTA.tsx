@@ -1,27 +1,16 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { ChevronRight, X } from 'lucide-react';
+import { BOOKING } from '../constants/data';
 
 const BookingContext = createContext<(() => void) | null>(null);
 
 const bookingOptions = [
-  {
-    title: '소화불량 한약 예약',
-    description: '오리속편탕 · 속쓰림과 잦은 체기',
-    href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8217161',
-  },
-  {
-    title: '만성 피로 한약 예약',
-    description: '오리원기탕 · 쉬어도 남는 피로',
-    href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8217294',
-  },
-  {
-    title: '만성통증 진료 예약',
-    description: '반복되는 근육·관절 통증이 있을 때',
-    href: 'https://m.booking.naver.com/booking/16/bizes/1778377',
-  },
-  { title: '교통사고 치료 예약', description: '', href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8242107' },
-  { title: '다이어트 한약 예약', description: '', href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8217472' },
-  { title: '공진단 예약', description: '', href: 'https://m.booking.naver.com/booking/16/bizes/1778377/items/8217309' },
+  { title: '소화불량 한약', description: '오리속편탕', href: BOOKING.digestion },
+  { title: '만성 피로 한약', description: '오리원기탕', href: BOOKING.fatigue },
+  { title: '만성통증 진료', description: '도침·추나', href: BOOKING.pain },
+  { title: '교통사고 치료', href: BOOKING.accident },
+  { title: '다이어트 한약', href: BOOKING.diet },
+  { title: '공진단', href: BOOKING.gongjindan },
 ];
 
 function trackReservationClick() {
@@ -75,11 +64,12 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
           <X aria-hidden="true" />
         </button>
         <h2 id="booking-dialog-title">어떤 진료로<br />예약하시겠어요?</h2>
-        <p id="booking-dialog-description">선택하시면 네이버 예약으로 연결됩니다.</p>
+        <p id="booking-dialog-description">진료를 선택하면 네이버 예약으로 이동합니다.</p>
         <div className="booking-options">
           {bookingOptions.map(({ title, description, href }) => (
             <a key={href} href={href} target="_blank" rel="noopener noreferrer" onClick={trackReservationClick} className="booking-option">
-              <span><strong>{title}</strong><span>{description}</span></span>
+              <strong>{title}</strong>
+              {description && <span>{description}</span>}
               <ChevronRight aria-hidden="true" />
             </a>
           ))}

@@ -13,8 +13,7 @@ export default function InteriorSection() {
     <section className="py-16 md:py-28 bg-[#fefaf4]">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">쾌적하고 편안한 진료 환경</h2>
-          <p className="text-lg md:text-xl text-primary/70">환자분들이 항상 편안하게 머무르실 수 있도록 정성을 다합니다.</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">한의원 둘러보기</h2>
         </div>
         
         <div className="grid md:grid-cols-2 gap-8 md:gap-12">

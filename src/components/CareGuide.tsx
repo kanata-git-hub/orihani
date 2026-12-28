@@ -39,10 +39,10 @@ export function RecoveryChart({ type }: { type: 'pain' | 'accident' }) {
           <text x="34" y="304">사고 직후</text>
           <text x="326" y="304" textAnchor="end">약 한 달</text>
         </>}
-        <text x="180" y="335" textAnchor="middle" fontSize="13" fill="#76675b">© 오리한의원</text>
+        <text x="180" y="335" textAnchor="middle" fontSize="17" fill="#76675b">© 오리한의원</text>
       </g>
     </svg>
-    <figcaption>회복기간과 치료에는 개인차가 있습니다.</figcaption>
+    <figcaption>경과를 설명하기 위한 예시입니다. 치료 반응과 회복 기간은 개인마다 다릅니다.</figcaption>
   </figure>;
 }
 
