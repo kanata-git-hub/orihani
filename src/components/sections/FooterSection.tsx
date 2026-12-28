@@ -18,9 +18,8 @@ export default function FooterSection() {
             “이분이 나으시려면<br />내가 뭘 더 할 수 있을까?”
           </h2>
           <p className="doctor-message">
-            <span>약침, 도침, 추나,</span>{' '}<span>초음파 유도 약침, 한약까지.</span><br />
-            <span>제가 배운 모든 치료법 중에서</span>{' '}
-            <span>환자분께 맞는 방법을 찾아</span>{' '}
+            약침, 도침, 추나, 한약까지.<br />
+            <span>환자분께 맞는 방법으로</span>{' '}
             <span>끝까지 치료하겠습니다.</span>
           </p>
           <p className="text-xl md:text-2xl text-accent font-bold">대표원장 손영남</p>
