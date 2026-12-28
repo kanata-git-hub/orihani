@@ -50,12 +50,10 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
 .clinic-nav button {
   --tint: var(--care, #866e56);
   min-height: 44px;
-  background: #faf8f5;
-  background: color-mix(in srgb, var(--tint) 6%, white);
+  background: #fff;
   border: 1px solid #cebdad;
   border-color: color-mix(in srgb, var(--tint) 43%, white);
   border-radius: 10px;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--tint) 23%, white);
   font-size: clamp(1rem, 4.75vw, 1.1875rem);
   font-weight: 750;
   color: var(--care, var(--color-primary));
@@ -64,11 +62,8 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
 }
 .clinic-nav button:focus-visible {outline-offset: 0;}
 @media (hover: hover) {
-  .clinic-nav button:hover {
-    background: color-mix(in srgb, var(--tint) 11%, white);
-    border-color: var(--tint);
-  }
-  .site-bar .site-info:hover {background: #fff9ec;}
+  .clinic-nav button:hover {border-color: var(--tint);}
+  .site-bar .site-info:hover {border-color: currentColor;}
 }
 @media (max-width: 479px) {
   .site-bar > div {padding: 0 12px;}
@@ -133,8 +128,7 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
   min-height: 50px;
   border: 1px solid #cfbfad;
   border-radius: 11px;
-  background: #fffdf9;
-  box-shadow: 0 2px 0 #eee6dc;
+  background: #fff;
   line-height: 1.4;
   font-size: clamp(1.125rem, 5vw, 1.375rem);
   font-weight: 750;
@@ -156,18 +150,18 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
 }
 .hero-actions svg {flex-shrink: 0; width: 1em; height: 1em; margin-left: 4px; stroke-width: 2.5;}
 .hero-reviews {
-  background: #fff; color: var(--green); border: 2px solid var(--green);
-  box-shadow: 0 2px 0 #bad7ce;
+  background: #fff; color: var(--green); border: 1px solid currentColor;
 }
 @media (hover: hover) {
-  .primary-care-options button:hover {border-color: #907861; background: #fff6e6;}
-  .hero-reviews:hover {background: #e7f6f0;}
+  .primary-care-options button:hover, .hero-profile:hover span {border-color: #907861;}
+  .hero-reviews:hover {text-decoration: underline; text-underline-offset: 4px;}
 }
 .clinic-nav button, .primary-care-options button, .site-bar .site-info, .site-bar .booking-trigger, .hero-actions > * {
   transition: background-color .15s, border-color .15s, box-shadow .12s, transform .12s;
 }
 .clinic-nav button:active, .primary-care-options button:active, .site-bar .site-info:active,
-.site-bar .booking-trigger:active, .hero-actions > :active {
+.hero-reviews:active {transform: translateY(1px);}
+.site-bar .booking-trigger:active, .hero-booking:active {
   transform: translateY(2px); box-shadow: inset 0 1px 3px #442d2226;
 }
 .hero-side {
@@ -182,7 +176,6 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
   background: white; border: 1px solid var(--line); border-radius: 30px;
   font-size: 1.0625rem; font-weight: 700;
 }
-.hero-profile:hover span {background: #fff3d4;}
 .lunch {text-align: center; font-size: 1.125rem; line-height: 1.6;}
 .lunch p:first-child {font-size: clamp(1.125rem, 5vw, 1.375rem); font-weight: 800;}
 .lunch strong {display: block; font-size: clamp(22px, 6.5vw, 30px); font-weight: 900; color: var(--green); white-space: nowrap;}
