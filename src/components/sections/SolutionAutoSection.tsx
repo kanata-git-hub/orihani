@@ -21,7 +21,7 @@ export default function SolutionAutoSection() {
           <h3>목·어깨·허리 통증</h3>
           <p>고개를 돌리거나 허리를 숙일 때 어디가 아픈지 살펴 <span className="inline-block">침·약침·추나로 치료합니다.</span></p>
           <h3>어지럼·메스꺼움·두근거림·불면</h3>
-          <p>증상에 맞춰 한약을 7일분씩 처방하고, 경과에 따라 복용 기간을 조절합니다.</p>
+          <p>증상에 맞춰 한약을 7일분씩 세 차례, <span className="inline-block">총 21일분 처방합니다.</span></p>
         </div>
         <div className="care-actions">
           <NaverCTA text="교통사고 치료 예약" href={BOOKING.accident} placement="care_accident" className="care-button" showIcon={false} />
