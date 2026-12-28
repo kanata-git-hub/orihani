@@ -23,19 +23,41 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    // A webfont swap can reflow the content above an incoming clinic link.
+    // Re-align once after fonts settle, unless the visitor has taken over.
+    let pending: AbortController | undefined;
     let frame = 0;
+    const cancel = () => {
+      pending?.abort();
+      cancelAnimationFrame(frame);
+    };
     const openSection = () => {
+      cancel();
       const id = window.location.hash.slice(1);
       if (!id.startsWith('clinic-')) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      const section = document.getElementById(id);
+      if (!section) return;
+
+      const controller = new AbortController();
+      pending = controller;
+      const { signal } = controller;
+      for (const event of ['pointerdown', 'wheel', 'touchstart', 'keydown']) {
+        window.addEventListener(event, cancel, { signal, passive: true });
+      }
+      frame = requestAnimationFrame(async () => {
+        section.scrollIntoView({ block: 'start' });
+        await document.fonts.ready;
+        if (signal.aborted) return;
+        frame = requestAnimationFrame(() => {
+          section.scrollIntoView({ block: 'start' });
+          controller.abort();
+        });
       });
     };
     openSection();
     window.addEventListener('hashchange', openSection);
     return () => {
-      cancelAnimationFrame(frame);
+      cancel();
       window.removeEventListener('hashchange', openSection);
     };
   }, []);
