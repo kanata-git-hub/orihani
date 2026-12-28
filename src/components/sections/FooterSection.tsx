@@ -17,11 +17,6 @@ export default function FooterSection() {
           <h2 className="doctor-motto">
             환자분께 맞는 방법으로<br />끝까지 치료하겠습니다.
           </h2>
-          <p className="doctor-message">
-            약침, 도침, 추나, 한약까지.<br />
-            제가 아는 치료법을 두루 살펴<br />
-            지금 필요한 치료를 선택합니다.
-          </p>
           <p className="text-xl md:text-2xl text-accent font-bold">대표원장 손영남</p>
 
           <div className="doctor-history w-full max-w-2xl text-left">

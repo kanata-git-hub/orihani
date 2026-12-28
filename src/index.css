@@ -319,10 +319,10 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
 }
 
 .doctor-motto {
+  margin-bottom: 18px;
   font-weight: 800; font-size: clamp(1.5rem, 6.7vw, 2.375rem); line-height: 1.45;
   letter-spacing: -.04em; color: #fff;
 }
-.doctor-message {margin: 18px auto; font-size: clamp(1.125rem, 4.9vw, 1.375rem); line-height: 1.65; text-wrap: balance;}
 .doctor-history {margin-top: 36px; border-top: 1px solid #ffffff40; padding-top: 24px;}
 .doctor-history ul {font-size: 1.125rem; line-height: 1.55; list-style: disc; padding-left: 1.25em;}
 .doctor-history li::marker {color: var(--color-accent); font-size: .8em;}
