@@ -1,36 +1,19 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import WaitingRoomImage from '../../대기실.jpg';
+import BedImage from '../../assets/treatment-bed.webp';
 import TreatmentRoomImage from '../../치료실 전경.jpg';
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
 
 export default function InteriorSection() {
   return (
-    <section className="pt-12 md:pt-20 pb-8 md:pb-10 bg-[#fefaf4]">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-6 md:mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">한의원 둘러보기</h2>
-        </div>
-        
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <div className="rounded-xl overflow-hidden mb-2 relative aspect-[4/3] bg-white">
-              <img src={WaitingRoomImage} alt="대기실" loading="lazy" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display='none'; }} />
-            </div>
-            <h3 className="text-xl md:text-2xl font-bold text-center text-primary">대기실</h3>
-          </motion.div>
-          
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <div className="rounded-xl overflow-hidden mb-2 relative aspect-[4/3] bg-white">
-              <img src={TreatmentRoomImage} alt="치료실 전경" loading="lazy" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display='none'; }} />
-            </div>
-            <h3 className="text-xl md:text-2xl font-bold text-center text-primary">치료실 전경</h3>
-          </motion.div>
-        </div>
+    <section className="care-shell pt-12 pb-8 md:pt-16 md:pb-10" aria-labelledby="treatment-room-title">
+      <h2 id="treatment-room-title" className="text-3xl md:text-4xl font-bold">1인 치료실</h2>
+      <p className="mt-3 text-balance md:text-xl">
+        주변 시선을 의식하지 않고 편안하게 치료받으실 수 있습니다.
+      </p>
+      <div className="mt-5 grid gap-3 md:mt-6 md:grid-cols-2 md:gap-5">
+        <img src={BedImage} alt="1인 치료실 안의 치료 베드와 치료 기기"
+          width="2048" height="946" loading="lazy" decoding="async" className="h-auto w-full rounded-lg" />
+        <img src={TreatmentRoomImage} alt="치료실 전경과 각 공간을 구분하는 커튼"
+          width="4000" height="1848" loading="lazy" decoding="async" className="h-auto w-full rounded-lg" />
       </div>
     </section>
   );
