@@ -282,6 +282,7 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
   #clinic-diet .care-button {grid-area: 1 / 2 / 3; align-self: center; margin: 0;}
 }
 @media (min-width: 768px) and (max-width: 919px) {
+  #clinic-auto .pain-treatment {padding-inline: 14px;}
   .care-offer {padding: 16px 12px;}
   .herbal-prices > div {padding-inline: 10px;}
   .herbal-prices {font-size: 1.125rem;}
