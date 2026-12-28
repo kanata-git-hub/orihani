@@ -22,7 +22,8 @@ body {
 button, summary {cursor: pointer;}
 :focus-visible {outline: 3px solid #ab6a0a; outline-offset: 3px;}
 h1, h2, h3 {letter-spacing: -.045em; text-wrap: balance;}
-[id^="clinic-"], #profile, #info {scroll-margin-top: var(--anchor);}
+[id^="clinic-"], #info {scroll-margin-top: var(--anchor);}
+#profile {scroll-margin-top: calc(var(--anchor) + clamp(20px, 4vw, 36px));}
 .care-shell {width: min(976px, 100% - 32px); margin-inline: auto;}
 
 /* Keep a single booking control and all five destinations in view. */
