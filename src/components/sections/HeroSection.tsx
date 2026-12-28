@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
-import { NAVER_REVIEWS_URL, WEEKDAY_LUNCH } from '../../constants/data';
+import { CLINIC_HOURS, NAVER_REVIEWS_URL } from '../../constants/data';
 import DoctorImage from '../../프사 1대1.png';
 
 export default function HeroSection({ onSelect }: { onSelect: (id: string) => void }) {
@@ -28,11 +28,14 @@ export default function HeroSection({ onSelect }: { onSelect: (id: string) => vo
             <img src={DoctorImage} alt="오리한의원 손영남 대표원장" width="400" height="400" fetchPriority="high" />
             <span>원장 소개 <ChevronRight size={16} aria-hidden="true" /></span>
           </button>
-          <div className="lunch">
-            <p>평일 점심 진료</p>
-            <strong>{WEEKDAY_LUNCH.hours}</strong>
-            <p>접수 마감 <b>{WEEKDAY_LUNCH.lastCheckIn}</b></p>
-          </div>
+          <dl className="hero-hours" aria-label="진료 시간">
+            <div><dt>평일</dt><dd>{CLINIC_HOURS.weekday}</dd></div>
+            <div className="weekday-break">
+              <dt><span className="sr-only">평일 </span>휴게시간</dt>
+              <dd>{CLINIC_HOURS.weekdayBreak}</dd>
+            </div>
+            <div><dt>토요일</dt><dd>{CLINIC_HOURS.saturday}</dd></div>
+          </dl>
         </div>
       </div>
     </section>

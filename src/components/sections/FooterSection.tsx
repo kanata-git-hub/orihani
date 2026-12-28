@@ -1,7 +1,7 @@
 import React from 'react';
 import { Clock, MapPin, Car, Instagram, Youtube, Globe } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
-import { WEEKDAY_LUNCH } from '../../constants/data';
+import { CLINIC_HOURS, WEEKDAY_LUNCH } from '../../constants/data';
 import KakaoMap from '../KakaoMap';
 import DoctorImage from '../../프사 1대1.png';
 
@@ -69,7 +69,7 @@ export default function FooterSection() {
             <ul className="space-y-3 md:space-y-4 text-lg md:text-xl">
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
                 <span className="text-white">평일</span>
-                <span className="text-white font-bold text-right ml-4">10:00 - 19:30</span>
+                <span className="text-white font-bold text-right ml-4">{CLINIC_HOURS.weekday}</span>
               </li>
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
                 <span className="text-accent font-bold whitespace-nowrap">평일 점심 진료</span>
@@ -82,11 +82,11 @@ export default function FooterSection() {
               </li>
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
                 <span className="text-white whitespace-nowrap">휴게시간</span>
-                <span className="text-white/90 text-right ml-4">14:00 - 15:00</span>
+                <span className="text-white/90 text-right ml-4">{CLINIC_HOURS.weekdayBreak}</span>
               </li>
               <li className="flex justify-between border-b border-white/10 pb-3 md:pb-4 items-center">
                 <span className="text-accent font-bold whitespace-nowrap">토요일</span>
-                <span className="text-accent font-bold text-right ml-4">10:00 - 14:00</span>
+                <span className="text-accent font-bold text-right ml-4">{CLINIC_HOURS.saturday}</span>
               </li>
               <li className="flex justify-between pt-3 md:pt-4 items-center">
                 <span className="text-red-300">일요일 / 공휴일</span>

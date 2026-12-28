@@ -21,7 +21,7 @@ body {
 }
 button, summary {cursor: pointer;}
 :focus-visible {outline: 3px solid #ab6a0a; outline-offset: 3px;}
-h1, h2, h3, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
+h1, h2, h3 {letter-spacing: -.045em; text-wrap: balance;}
 [id^="clinic-"], #profile, #info {scroll-margin-top: var(--anchor);}
 .care-shell {width: min(976px, 100% - 32px); margin-inline: auto;}
 
@@ -140,7 +140,7 @@ h1, h2, h3, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
   display: flex; justify-content: center; align-items: center;
   gap: clamp(10px, 4vw, 32px);
 }
-.hero-profile {display: grid; justify-items: center; width: min(37vw, 194px); flex: none;}
+.hero-profile {display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: min(37vw, 194px); min-width: 0;}
 .hero-profile img {width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #f6f6f6;}
 .hero-profile span {
   display: inline-flex; align-items: center; justify-content: center; gap: 3px;
@@ -148,10 +148,22 @@ h1, h2, h3, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
   background: white; border: 1px solid var(--line); border-radius: 30px;
   font-size: 1.0625rem; font-weight: 700;
 }
-.lunch {text-align: center; font-size: 1.125rem; line-height: 1.6;}
-.lunch p:first-child {font-size: clamp(1.125rem, 5vw, 1.375rem); font-weight: 800;}
-.lunch strong {display: block; font-size: clamp(22px, 6.5vw, 30px); font-weight: 900; color: var(--green); white-space: nowrap;}
-.lunch p:last-child {margin-top: 5px;}
+.hero-hours {
+  display: grid; flex: none; text-align: left; line-height: 1.55; white-space: nowrap;
+  font-size: clamp(1.125rem, 5vw, 1.375rem); font-weight: 750;
+  letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+}
+.hero-hours > div {display: flex; align-items: baseline; justify-content: space-between; gap: 10px;}
+.hero-hours dd {color: var(--green); font-weight: 850;}
+.hero-hours .weekday-break {font-size: 1.0625rem; color: #59483b; font-weight: 500;}
+.weekday-break dd {color: inherit; font-weight: inherit;}
+.hero-hours > div:last-child {border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px;}
+@media (max-width: 359px) {
+  .hero-side {gap: 8px;}
+  .hero-profile span {padding-inline: 4px; gap: 0; white-space: nowrap;}
+  .hero-hours > div {gap: 5px;}
+  .hero-hours dd {word-spacing: -.13em;}
+}
 @media (min-width: 768px) {
   .hero-grid {grid-template-columns: 1.3fr 1fr; gap: 18px 4%; text-align: left;}
   .hero-copy {align-self: end;}
@@ -159,13 +171,12 @@ h1, h2, h3, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
   .hero-side {display: contents;}
   .hero-profile {grid-column: 2; grid-row: 1 / 3; justify-self: center; width: min(100%, 292px);}
   .hero-profile span {font-size: 1.125rem; margin-top: -22px; padding: 8px 16px;}
-  .lunch {
+  .hero-hours {
     grid-column: 1; grid-row: 2; align-self: start; width: 100%; max-width: 480px; margin-inline: auto;
-    display: flex; align-items: baseline; gap: 0 clamp(8px, 1.2vw, 16px); flex-wrap: wrap;
+    grid-template-columns: max-content max-content; align-items: baseline;
+    gap: 4px clamp(12px, 2vw, 28px); font-size: clamp(1.125rem, 2.05vw, 1.375rem);
   }
-  .lunch p:first-child {font-size: inherit;}
-  .lunch strong {font-size: clamp(20px, 2.15vw, 24px);}
-  .lunch p:last-child {margin: 0;}
+  .hero-hours > div:last-child {grid-column: 1; border: 0; margin: 0; padding: 0;}
   .hero-actions > * {min-height: 62px;}
 }
 

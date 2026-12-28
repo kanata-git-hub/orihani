@@ -1,3 +1,9 @@
+export const CLINIC_HOURS = {
+  weekday: '10:00 ~ 19:30',
+  weekdayBreak: '14:00 ~ 15:00',
+  saturday: '10:00 ~ 14:00',
+};
+
 export const WEEKDAY_LUNCH = {
   hours: '11:30 ~ 14:00',
   lastCheckIn: '13:30',
