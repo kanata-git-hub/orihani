@@ -1,4 +1,5 @@
 import React from 'react';
+import { ChevronDown } from 'lucide-react';
 
 const primaryCare = [
   { key: 'digestion', title: '소화불량', description: '오리속편탕' },
@@ -10,8 +11,9 @@ export default function PrimaryCareSection({ onSelect }: { onSelect: (id: string
   return (
     <nav className="primary-care-options" aria-label="주요 치료 안내">
       {primaryCare.map(({ key, title, description }) => (
-        <button key={key} type="button" onClick={() => onSelect(`clinic-${key}`)} aria-label={`${title} 치료 안내 보기, ${description}`}>
+        <button key={key} type="button" onClick={() => onSelect(`clinic-${key}`)} aria-label={`${description}, ${title} 치료 안내 보기`}>
           {description}
+          <ChevronDown aria-hidden="true" size={17} strokeWidth={2.5} />
         </button>
       ))}
     </nav>

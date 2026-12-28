@@ -1,8 +1,8 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
 import PrimaryCareSection from './PrimaryCareSection';
-import { WEEKDAY_LUNCH } from '../../constants/data';
+import { NAVER_REVIEWS_URL, WEEKDAY_LUNCH } from '../../constants/data';
 import DoctorImage from '../../프사 1대1.png';
 
 export default function HeroSection({ onSelect }: { onSelect: (id: string) => void }) {
@@ -17,7 +17,18 @@ export default function HeroSection({ onSelect }: { onSelect: (id: string) => vo
           </p>
           <h1 id="hero-title">치료받아도<br /><span>그때뿐인가요?</span></h1>
           <PrimaryCareSection onSelect={onSelect} />
-          <BookingCTA className="hero-booking" text="네이버 예약하기" />
+          <div className="hero-actions">
+            <BookingCTA className="hero-booking" text="네이버 예약" />
+            <a
+              className="hero-reviews"
+              href={NAVER_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="네이버 후기 보기 (새 창)"
+            >
+              네이버 후기 <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <div className="hero-side">
           <button className="hero-profile" type="button" onClick={() => onSelect('profile')}>

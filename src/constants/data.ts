@@ -11,6 +11,7 @@ export const NAV_LINKS = [
   { id: 'clinic-diet', label: '다이어트' }
 ];
 
+export const NAVER_REVIEWS_URL = 'https://m.place.naver.com/hospital/2068032626/review/visitor';
 const item = 'https://m.booking.naver.com/booking/16/bizes/1778377/items/';
 export const BOOKING = {
   digestion: item + '8217161',
