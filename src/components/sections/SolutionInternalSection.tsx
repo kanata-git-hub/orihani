@@ -8,13 +8,13 @@ const guides = [
   {
     id: 'digestion', title: '만성 소화불량', name: '오리속편탕',
     question: '또 체할까 걱정되시나요?',
-    copy: '한 끼를 마음 편히 드실 수 있도록, 오리속편탕으로 속쓰림과 잦은 체기, 식후 답답함을 함께 다스립니다.',
+    copy: '잦은 체기와 속쓰림, 식후 답답함을 한약으로 치료합니다.',
     image: DeokIDyspepsia, alt: '식사 앞에서 속이 불편한 덕이',
   },
   {
     id: 'fatigue', title: '만성 피로', name: '오리원기탕',
     question: <>퇴근하면 <span>소파부터 찾으세요?</span></>,
-    copy: '퇴근 후에도 산책할 힘이 남도록, 수면과 소화 상태를 살피고 기력을 보충하는 오리원기탕을 처방합니다.',
+    copy: '수면과 소화 상태에 맞춰 기력을 보충하는 한약을 처방합니다.',
     image: DeokIFatigue, alt: '잠에서 깨어도 피곤한 덕이',
   },
 ] as const;

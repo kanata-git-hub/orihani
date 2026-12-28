@@ -21,7 +21,7 @@ body {
 }
 button, summary {cursor: pointer;}
 :focus-visible {outline: 3px solid #ab6a0a; outline-offset: 3px;}
-h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
+h1, h2, h3, .lunch strong {letter-spacing: -.045em; text-wrap: balance;}
 [id^="clinic-"], #profile, #info {scroll-margin-top: var(--anchor);}
 .care-shell {width: min(976px, 100% - 32px); margin-inline: auto;}
 
@@ -93,54 +93,26 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
 }
 
 /* Three priorities share the booking artwork's palette. */
-.care-digestion, #clinic-digestion, [aria-controls="clinic-digestion"] {--care: #167064;}
-.care-fatigue, #clinic-fatigue, [aria-controls="clinic-fatigue"] {--care: #b65316;}
-.care-pain, #clinic-pain, [aria-controls="clinic-pain"] {--care: #a35c04;}
-.hero-label span:not(.divider), .care-intro h2 strong, .other-care h2 {color: var(--care);}
+#clinic-digestion, [aria-controls="clinic-digestion"] {--care: #167064;}
+#clinic-fatigue, [aria-controls="clinic-fatigue"] {--care: #b65316;}
+#clinic-pain, [aria-controls="clinic-pain"] {--care: #a35c04;}
+.care-intro h2 strong, .other-care h2 {color: var(--care);}
 .hero {
-  padding: calc(var(--anchor) + clamp(14px, 3vw, 42px)) 0 clamp(28px, 4vw, 54px);
+  padding: calc(var(--anchor) + clamp(22px, 5vw, 50px)) 0 clamp(28px, 5vw, 54px);
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
 .hero-grid {display: grid; align-items: center; gap: 24px; text-align: center;}
-.hero-copy {width: 100%; max-width: 480px; margin: auto;}
-.hero-label {
-  color: var(--color-primary);
-  font-size: clamp(1.25rem, 5.8vw, 1.625rem);
-  font-weight: 800;
-  line-height: 1.5;
-}
-.hero-label .divider {display: inline-block; padding-inline: .14em; color: #806d5e; font-weight: 700;}
+.hero-copy {width: 100%; max-width: 480px; margin-inline: auto;}
 .hero h1 {
-  margin: 12px 0 15px;
   font-size: clamp(39px, 11.8vw, 62px);
   font-weight: 900;
   line-height: 1.16;
 }
 .hero h1 span {color: var(--green);}
-.primary-care-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr .94fr;
-  gap: clamp(5px, 1.6vw, 10px);
-}
-.primary-care-options button {
-  display: flex; justify-content: center; align-items: center; gap: 3px;
-  min-height: 50px;
-  border: 1px solid #cfbfad;
-  border-radius: 11px;
-  background: #fff;
-  line-height: 1.4;
-  font-size: clamp(1.125rem, 5vw, 1.375rem);
-  font-weight: 750;
-  letter-spacing: -.04em;
-}
-.primary-care-options svg {flex-shrink: 0; color: #735d48;}
-@media (max-width: 389px), (min-width: 768px) and (max-width: 899px) {
-  .primary-care-options button {flex-direction: column; gap: 0; padding: 5px 0 3px;}
-}
 .hero-actions {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 2.5vw, 12px); margin-top: 14px;
+  gap: clamp(8px, 2.5vw, 12px); margin-top: clamp(22px, 5vw, 30px);
 }
 .hero-actions > * {
   display: flex; justify-content: center; align-items: center;
@@ -153,13 +125,13 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
   background: #fff; color: var(--green); border: 1px solid currentColor;
 }
 @media (hover: hover) {
-  .primary-care-options button:hover, .hero-profile:hover span {border-color: #907861;}
+  .hero-profile:hover span {border-color: #907861;}
   .hero-reviews:hover {text-decoration: underline; text-underline-offset: 4px;}
 }
-.clinic-nav button, .primary-care-options button, .site-bar .site-info, .site-bar .booking-trigger, .hero-actions > * {
+.clinic-nav button, .site-bar .site-info, .site-bar .booking-trigger, .hero-actions > * {
   transition: background-color .15s, border-color .15s, box-shadow .12s, transform .12s;
 }
-.clinic-nav button:active, .primary-care-options button:active, .site-bar .site-info:active,
+.clinic-nav button:active, .site-bar .site-info:active,
 .hero-reviews:active {transform: translateY(1px);}
 .site-bar .booking-trigger:active, .hero-booking:active {
   transform: translateY(2px); box-shadow: inset 0 1px 3px #442d2226;
@@ -181,16 +153,19 @@ h1, h2, h3, .hero-label, .lunch strong {letter-spacing: -.045em; text-wrap: bala
 .lunch strong {display: block; font-size: clamp(22px, 6.5vw, 30px); font-weight: 900; color: var(--green); white-space: nowrap;}
 .lunch p:last-child {margin-top: 5px;}
 @media (min-width: 768px) {
-  .hero-grid {grid-template-columns: 1.12fr 1fr; gap: 5%; text-align: left;}
-  .hero h1 {font-size: clamp(48px, 6.4vw, 68px); margin: 15px 0 22px;}
-  .hero-side {position: relative; flex-direction: column; gap: 0;}
-  .hero-profile {width: min(100%, 336px);}
-  .hero-profile span {position: absolute; top: 0; right: 0; font-size: 1.125rem; margin: 0; padding: 8px 16px;}
+  .hero-grid {grid-template-columns: 1.3fr 1fr; gap: 18px 4%; text-align: left;}
+  .hero-copy {align-self: end;}
+  .hero h1 {font-size: clamp(48px, 6.4vw, 68px);}
+  .hero-side {display: contents;}
+  .hero-profile {grid-column: 2; grid-row: 1 / 3; justify-self: center; width: min(100%, 292px);}
+  .hero-profile span {font-size: 1.125rem; margin-top: -22px; padding: 8px 16px;}
   .lunch {
-    position: relative; margin-top: -48px; width: min(100%, 290px); padding: 12px 16px;
-    background: white; border-radius: 18px; border: 1px solid var(--line);
+    grid-column: 1; grid-row: 2; align-self: start; width: 100%; max-width: 480px; margin-inline: auto;
+    display: flex; align-items: baseline; gap: 0 clamp(8px, 1.2vw, 16px); flex-wrap: wrap;
   }
-  .hero-actions {margin-top: 18px;}
+  .lunch p:first-child {font-size: inherit;}
+  .lunch strong {font-size: clamp(20px, 2.15vw, 24px);}
+  .lunch p:last-child {margin: 0;}
   .hero-actions > * {min-height: 62px;}
 }
 
@@ -264,8 +239,7 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
 .care-legend i {width: 20px; border-top: 3px solid #21735d;}
 .care-legend i.dashed {border-top: 3px dashed #b94c2e;}
 .other-care {display: grid; gap: 20px; align-items: start;}
-.other-care h2 {font-size: clamp(25px, 4vw, 32px); font-weight: 900;}
-.other-care h3 {margin: 4px 0 10px; font-size: 21px; font-weight: 800;}
+.other-care h2 {font-size: clamp(25px, 4vw, 32px); font-weight: 900; margin-bottom: 12px;}
 .other-care .care-button {margin-top: 20px; width: 100%;}
 #clinic-auto {--care: #225d99;}
 #clinic-diet {--care: #a03564;}

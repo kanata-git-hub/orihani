@@ -30,7 +30,7 @@ export default function PainPointSection() {
         </defs>
         <image href={CharacterImage} width="1024" height="1024" clipPath="url(#doctor-duck-outline)" />
       </svg>
-      <p>고개를 돌리거나 허리를 숙일 때 어디가 아픈지 살피고, 증상에 맞춰 침·도침·약침·추나로 치료합니다.</p>
+      <p>어떤 동작에서 통증이 생기는지 살펴 침·도침·약침·추나로 치료합니다.</p>
     </div>
   );
 }

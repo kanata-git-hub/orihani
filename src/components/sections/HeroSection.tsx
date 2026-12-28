@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
-import PrimaryCareSection from './PrimaryCareSection';
 import { NAVER_REVIEWS_URL, WEEKDAY_LUNCH } from '../../constants/data';
 import DoctorImage from '../../프사 1대1.png';
 
@@ -10,14 +9,8 @@ export default function HeroSection({ onSelect }: { onSelect: (id: string) => vo
     <section className="hero" aria-labelledby="hero-title">
       <div className="care-shell hero-grid">
         <div className="hero-copy">
-          <p className="hero-label">
-            <span className="care-digestion">소화불량</span><span className="divider">·</span>
-            <span className="care-fatigue">피로</span><span className="divider">·</span>
-            <span className="care-pain">만성통증</span> 치료
-          </p>
           <h1 id="hero-title">치료받아도<br /><span>그때뿐인가요?</span></h1>
-          <PrimaryCareSection onSelect={onSelect} />
-          <div className="hero-actions">
+          <div id="hero-actions" className="hero-actions">
             <BookingCTA className="hero-booking" text="네이버 예약" />
             <a
               className="hero-reviews"
