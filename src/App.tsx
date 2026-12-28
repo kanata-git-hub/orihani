@@ -74,7 +74,7 @@ export default function App() {
     <div className="min-h-screen text-primary bg-[#fefaf4] selection:bg-accent/40">
       
       {/* Sticky Header */}
-      <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md' : 'bg-white/95 backdrop-blur-sm shadow-sm'}`}>
+      <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-sm' : 'bg-white border-b border-[#e9dfd1]'}`}>
         <div className="site-bar">
           <div className="max-w-5xl px-4 md:px-6 mx-auto flex justify-between items-center">
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 md:gap-3 hover:opacity-80 transition-opacity focus-visible:outline-primary">
@@ -82,7 +82,7 @@ export default function App() {
               <span className="text-xl md:text-2xl font-bold tracking-tight text-primary">오리한의원</span>
             </button>
             <div className="flex items-center gap-3 md:gap-4">
-              <button onClick={() => scrollTo('info')} className="text-primary font-bold text-sm md:text-base whitespace-nowrap transition-colors hover:text-[#166254] flex items-center gap-1">
+              <button onClick={() => scrollTo('info')} className="text-primary font-bold text-sm md:text-base whitespace-nowrap transition-colors hover:text-[#166254] flex site-info items-center gap-1">
                 <MapPin className="w-4 h-4 md:w-5 md:h-5" /> 위치·시간
               </button>
               <BookingCTA className="px-4 py-2 md:px-6 md:py-3 text-base md:text-lg" text="빠른 예약" showIcon={false}/>
@@ -91,10 +91,10 @@ export default function App() {
         </div>
         
         {/* Five clinic destinations stay visible in one row. */}
-        <div className="w-full bg-white/50 border-t border-accent/10">
+        <div className="w-full border-t border-[#f1ede5]">
           <nav className="clinic-nav" aria-label="진료 메뉴">
             {NAV_LINKS.map(({ id, label }) => (
-              <button key={id} type="button" onClick={() => scrollTo(id)}>
+              <button key={id} type="button" aria-controls={id} onClick={() => scrollTo(id)}>
                 {label}
               </button>
             ))}
@@ -114,12 +114,6 @@ export default function App() {
         <ReviewSection />
       </main>
       <FooterSection />
-      
-      {/* Floating Bottom Right Button */}
-      <BookingCTA
-        text="치료 예약"
-        className="desktop-booking fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 px-5 py-3 rounded-full shadow-2xl border-2 border-primary/10 text-base md:text-lg"
-      />
     </div>
     </BookingProvider>
   );

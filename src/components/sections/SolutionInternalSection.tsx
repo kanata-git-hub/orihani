@@ -34,14 +34,14 @@ function HerbalOffer() {
             <dt>첫 {days}일분</dt>
             <dd>
               <s><span className="sr-only">정상가 </span>{regular}만 원</s>
-              <span aria-hidden="true">→</span>
+              <span className="price-arrow" aria-hidden="true">→</span>
               <strong><span className="sr-only">첫 처방가 </span>{first}만 원</strong>
             </dd>
           </div>
         ))}
       </dl>
-      <p className="herbal-terms"><span>첫 15일과 첫 30일 혜택은</span> <span>각각 한 번씩 받을 수 있습니다.</span></p>
-      <p className="care-note">일반 한약 기준 · 녹용 별도 · 진료 후 처방<br />치료 효과에는 개인차가 있습니다.</p>
+      <p className="herbal-terms">첫 15일분과 첫 30일분에<br />각각 한 번씩 적용됩니다.</p>
+      <p className="care-note"><span>일반 한약 기준 · 녹용 별도</span>{' '}<span>진료 후 처방 · 효과는 개인마다 다릅니다.</span></p>
     </div>
   );
 }
@@ -62,7 +62,7 @@ export default function SolutionInternalSection() {
           <div>
             <HerbalOffer />
             <div className="care-actions">
-              <NaverCTA href={BOOKING[id]} text={title + ' 예약'} placement={`care_${id}`} className="care-button" />
+              <NaverCTA href={BOOKING[id]} text={title + ' 예약'} placement={`care_${id}`} className="care-button" showIcon={false} />
               <a href="tel:0537537797" className="care-phone" onClick={() =>
                 (window as any).gtag?.('event', 'click_phone', { cta_placement: `care_${id}` })
               }>전화 문의</a>

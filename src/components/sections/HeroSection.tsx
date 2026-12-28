@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Clock3 } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import BookingCTA from '../BookingCTA';
 import PrimaryCareSection from './PrimaryCareSection';
 import { WEEKDAY_LUNCH } from '../../constants/data';
@@ -25,9 +25,8 @@ export default function HeroSection({ onSelect }: { onSelect: (id: string) => vo
             <span>원장 소개 <ChevronRight size={16} aria-hidden="true" /></span>
           </button>
           <div className="lunch">
-            <p><Clock3 size={18} aria-hidden="true" /> 평일 점심 진료</p>
+            <p>평일 점심 진료</p>
             <strong>{WEEKDAY_LUNCH.hours}</strong>
-            <p>오후 1시에도 진료합니다.</p>
             <p>접수 마감 <b>{WEEKDAY_LUNCH.lastCheckIn}</b></p>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function SolutionPainSection() {
             </details>
           </div>
           <div className="care-actions">
-            <NaverCTA text="만성통증 치료 예약" href={BOOKING.pain} placement="care_pain" className="care-button" />
+            <NaverCTA text="만성통증 치료 예약" href={BOOKING.pain} placement="care_pain" className="care-button" showIcon={false} />
             <a href="tel:0537537797" className="care-phone">전화 문의</a>
           </div>
         </div>

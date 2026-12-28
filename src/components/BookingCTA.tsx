@@ -64,7 +64,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
           <X aria-hidden="true" />
         </button>
         <h2 id="booking-dialog-title">어떤 치료를<br />예약하시겠어요?</h2>
-        <p id="booking-dialog-description">항목을 선택하면 네이버 예약으로 이동합니다.</p>
+        <p id="booking-dialog-description">네이버 예약으로 연결됩니다.</p>
         <div className="booking-options">
           {bookingOptions.map(({ title, description, href }) => (
             <a key={href} href={href} target="_blank" rel="noopener noreferrer" onClick={trackReservationClick} className="booking-option">
@@ -98,10 +98,10 @@ export default function BookingCTA({
       type="button"
       aria-haspopup="dialog"
       onClick={openBooking}
-      className={`booking-trigger inline-flex items-center justify-center font-bold transition-all transform hover:scale-105 rounded-xl shadow-lg bg-accent text-primary hover:bg-[#ffe180] ${className}`}
+      className={`booking-trigger inline-flex items-center justify-center font-bold transition-colors rounded-xl bg-accent text-primary hover:bg-[#ffe180] ${className}`}
     >
       {text}
-      {showIcon && <ChevronRight className="w-6 h-6 ml-1 shrink-0" aria-hidden="true" />}
+      {showIcon && <ChevronRight className="w-5 h-5 ml-1 shrink-0" aria-hidden="true" />}
     </button>
   );
 }

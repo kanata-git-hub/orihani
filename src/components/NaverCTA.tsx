@@ -22,7 +22,7 @@ export default function NaverCTA({ className = "", text = "네이버 예약하�
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className={`inline-flex items-center justify-center font-bold transition-all transform hover:scale-105 rounded-xl shadow-lg bg-accent text-primary hover:bg-[#ffe180] ${className}`}
+      className={`inline-flex items-center justify-center font-bold transition-colors rounded-xl bg-accent text-primary hover:bg-[#ffe180] ${className}`}
     >
       {text}
       {showIcon && <ChevronRight className="w-6 h-6 ml-1" />}

@@ -3,17 +3,6 @@ export const WEEKDAY_LUNCH = {
   lastCheckIn: '13:30',
 };
 
-export const REVIEW_KEYWORDS = [
-  "친절하고 꼼꼼해요", 
-  "치료 효과가 좋아요", 
-  "과잉진료가 없어요", 
-  "시설이 깔끔해요", 
-  "설명을 잘 해주세요", 
-  "주차가 편해요",
-  "약침 안 아프게 놔주세요", 
-  "다이어트 효과 봤어요"
-];
-
 export const NAV_LINKS = [
   { id: 'clinic-digestion', label: '소화불량' },
   { id: 'clinic-fatigue', label: '피로' },
