@@ -28,7 +28,7 @@ function AccidentExample() {
     </figure>
     <section className="together">
       <h2>어지럼 · 구역감 · 두근거림 · 불면</h2>
-      <p>손영남 원장의 진료 경험상, 교통사고 환자 <strong>약 절반</strong>이 한 가지 이상을 호소했습니다.</p>
+      <p>저희가 진료해 보면, 교통사고로 오시는 분 중 <strong>약 절반</strong>은 이 중 한 가지 이상을 겪고 계십니다.</p>
       <p>증상에 맞춰 한약을 처방합니다.<strong className="course">7일분씩 세 차례, 총 21일분</strong></p>
     </section>
     <h2 className="treatment">통증 치료의 목표</h2>
@@ -36,27 +36,28 @@ function AccidentExample() {
 }
 
 function PageBody({ guide }: { guide: Guide }) {
-  const { id, title, intro, name, points, notice, questions, sources, booking } = guide;
+  const { id, title, intro, name, points, notice, sections, sources, booking } = guide;
   return <main>
     <article>
       <p className="topic">{name}</p>
       <h1>{title}</h1>
       <p className="lead">{intro}</p>
       {id === 'auto' && <AccidentExample />}
-      <dl className="points">
+      {id === 'pain' && <h2 className="treatment">치료 후 호전 정도를 확인하는 방법</h2>}
+      {points.length > 0 && <dl className="points">
         {points.map(([what, how]) => <div key={what}><dt>{what}</dt><dd>{how}</dd></div>)}
-      </dl>
+      </dl>}
       {id === 'pain' && <nav className="treatments" aria-label="통증 치료별 자세한 안내">
         <a href={guideUrl('acupotomy')}>도침 치료 <ChevronRight aria-hidden="true" /></a>
         <a href={guideUrl('ultrasound')}>초음파 유도 약침 <ChevronRight aria-hidden="true" /></a>
       </nav>}
-      {notice && <aside><strong>{id === 'auto' ? '응급 증상' : id === 'ultrasound' ? '시술 전' : '시술 후'}</strong> {notice}</aside>}
-      <section className="questions" aria-label="자주 묻는 질문">
-        {questions.map(([q, a]) => <details key={q}>
-          <summary>{q}<ChevronDown aria-hidden="true" /></summary>
-          <p>{a}</p>
+      {notice && <aside><strong>{id === 'ultrasound' ? '시술 전' : '시술 후'}</strong> {notice}</aside>}
+      {sections.length > 0 && <section className="questions" aria-label="진료 설명">
+        {sections.map(([heading, text]) => <details key={heading}>
+          <summary>{heading}<ChevronDown aria-hidden="true" /></summary>
+          <p>{text}</p>
         </details>)}
-      </section>
+      </section>}
     </article>
     <div className="contact">
       <a href={BOOKING[booking]} target="_blank" rel="noopener noreferrer" data-event="click_naver_reservation">
@@ -64,12 +65,12 @@ function PageBody({ guide }: { guide: Guide }) {
       </a>
       <a href="tel:0537537797" data-event="click_phone"><Phone aria-hidden="true" /> 전화 문의</a>
     </div>
-    <details className="sources">
-      <summary>참고 자료<ChevronDown aria-hidden="true" /></summary>
+    {sources.length > 0 && <details className="sources">
+      <summary>의학 참고 자료<ChevronDown aria-hidden="true" /></summary>
       {sources.map(([title, url]) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">
         {title} <ArrowUpRight aria-hidden="true" />
       </a>)}
-    </details>
+    </details>}
   </main>;
 }
 
@@ -108,7 +109,7 @@ export function renderGuide(guide: Guide, logo: string) {
         </header>
         <PageBody guide={guide} />
         <footer>
-          <p>오리한의원 · 대표원장 손영남</p>
+          <p>오리한의원</p>
           <a href="https://naver.me/FzsJSH0h" target="_blank" rel="noopener noreferrer">대구 동구 동대구로 445, 2층 <ArrowUpRight aria-hidden="true" /></a>
           <a href="tel:0537537797">053-753-7797</a>
         </footer>
