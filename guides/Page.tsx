@@ -52,7 +52,7 @@ function PageBody({ guide }: { guide: Guide }) {
         <a href={guideUrl('acupotomy')}>도침 치료 <ChevronRight aria-hidden="true" /></a>
         <a href={guideUrl('ultrasound')}>초음파 유도 약침 <ChevronRight aria-hidden="true" /></a>
       </nav>}
-      {notice && <aside><strong>시술 후 주의사항</strong> {notice}</aside>}
+      {notice && <aside><strong>시술 후</strong> {notice}</aside>}
       {sections.length > 0 && <section className="questions" aria-label="진료 설명">
         {sections.map(([heading, text]) => <details key={heading}>
           <summary>{heading}<ChevronDown aria-hidden="true" /></summary>
