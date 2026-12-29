@@ -1,4 +1,5 @@
 import React from 'react';
+import GuideLink from '../GuideLink';
 import CharacterImage from '../../1대1 오원장.png';
 
 export default function PainPointSection() {
@@ -31,6 +32,7 @@ export default function PainPointSection() {
         <image href={CharacterImage} width="1024" height="1024" clipPath="url(#doctor-duck-outline)" />
       </svg>
       <p>어떤 동작에서 통증이 생기는지 살펴 침·도침·약침·추나로 치료합니다.</p>
+      <GuideLink id="pain" />
     </div>
   );
 }

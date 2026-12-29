@@ -1,4 +1,5 @@
 import React from 'react';
+import GuideLink from '../GuideLink';
 import DeokIDyspepsia from '../../assets/deok-i-dyspepsia.webp';
 import DeokIFatigue from '../../assets/deok-i-fatigue.webp';
 import { BOOKING } from '../../constants/data';
@@ -58,6 +59,7 @@ export default function SolutionInternalSection() {
             </header>
             <img src={image} alt={alt} width="1200" height="800" loading="lazy" decoding="async" />
             <p>{copy}</p>
+            <GuideLink id={id} />
           </div>
           <div>
             <HerbalOffer />

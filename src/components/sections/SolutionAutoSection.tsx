@@ -1,4 +1,5 @@
 import React from 'react';
+import GuideLink from '../GuideLink';
 import { BOOKING } from '../../constants/data';
 import NaverCTA from '../NaverCTA';
 import { RecoveryChart } from '../CareGuide';
@@ -15,6 +16,7 @@ export default function SolutionAutoSection() {
           <summary>사고 후 통증 변화 예시 보기</summary>
           <RecoveryChart type="accident" />
         </details>
+        <GuideLink id="auto" />
       </div>
       <div>
         <div className="pain-treatment">

@@ -185,6 +185,17 @@ h1, h2, h3 {letter-spacing: -.045em; text-wrap: balance;}
 .care-intro h3 {font-size: clamp(1.1875rem, 5.1vw, 1.5625rem); line-height: 1.4; font-weight: 800; margin-top: 14px;}
 .care-intro p {grid-column: 1 / -1;}
 .care-intro p, .pain-treatment p, #clinic-diet p {line-height: 1.62; text-wrap: pretty;}
+.care-more {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  grid-column: 1; justify-self: start; width: fit-content; min-height: 44px;
+  padding: 7px 12px 7px 16px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--care) 42%, white);
+  background: #fff; color: var(--care); font-size: 1.0625rem; line-height: 1.45; font-weight: 750;
+}
+.care-intro > .care-more {grid-column: 1 / -1; margin-top: -4px;}
+.accident-intro > .care-more, #clinic-diet > .care-more {margin-top: 12px;}
+.care-more svg {stroke-width: 2.5;}
+.care-more:hover {border-color: currentColor; text-decoration: underline; text-underline-offset: 4px;}
 .care-offer, .pain-treatment {
   padding: clamp(14px, 3vw, 24px);
   background: white;
@@ -254,7 +265,7 @@ summary {padding: 12px 0 4px; min-height: 48px; font-size: 1.125rem; font-weight
   #clinic-auto .care-intro h2 strong {font-size: clamp(34px, 4.4vw, 40px);}
   #clinic-auto .care-intro h3 {margin-top: 20px;}
   #clinic-diet {display: grid; grid-template-columns: 1fr 32%; column-gap: 6%;}
-  #clinic-diet .care-button {grid-area: 1 / 2 / 3; align-self: center; margin: 0;}
+  #clinic-diet .care-button {grid-area: 1 / 2 / 4; align-self: center; margin: 0;}
 }
 @media (min-width: 768px) and (max-width: 919px) {
   #clinic-auto .pain-treatment {padding-inline: 14px;}
