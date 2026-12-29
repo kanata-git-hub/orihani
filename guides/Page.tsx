@@ -44,6 +44,7 @@ function PageBody({ guide }: { guide: Guide }) {
       <p className="lead">{intro}</p>
       {id === 'auto' && <AccidentExample />}
       {id === 'pain' && <h2 className="treatment">치료 후 호전 정도를 확인하는 방법</h2>}
+      {id === 'ultrasound' && <p className="lead">아래와 같은 통증이 일반 약침이나 도침, 추나로 잘 낫지 않을 때 사용합니다.</p>}
       {points.length > 0 && <dl className="points">
         {points.map(([what, how]) => <div key={what}><dt>{what}</dt><dd>{how}</dd></div>)}
       </dl>}
@@ -51,7 +52,7 @@ function PageBody({ guide }: { guide: Guide }) {
         <a href={guideUrl('acupotomy')}>도침 치료 <ChevronRight aria-hidden="true" /></a>
         <a href={guideUrl('ultrasound')}>초음파 유도 약침 <ChevronRight aria-hidden="true" /></a>
       </nav>}
-      {notice && <aside><strong>{id === 'ultrasound' ? '시술 전' : '시술 후'}</strong> {notice}</aside>}
+      {notice && <aside><strong>시술 후 주의사항</strong> {notice}</aside>}
       {sections.length > 0 && <section className="questions" aria-label="진료 설명">
         {sections.map(([heading, text]) => <details key={heading}>
           <summary>{heading}<ChevronDown aria-hidden="true" /></summary>
