@@ -8,9 +8,9 @@ export default function SolutionDietSection() {
     <section id="clinic-diet">
       <h2>다이어트 한약</h2>
       <p>
-        한약을 4단계로 구분하여<br />
-        식욕을 알맞게 조절하고<br />
-        다른 증상도 함께 치료합니다.
+        식욕 조절 강도에 따라<br />
+        4단계로 나누고, 수면 상태와<br />
+        다른 증상에 맞춰 처방합니다.
       </p>
       <GuideLink id="diet" />
       <NaverCTA text="다이어트 한약 예약" href={BOOKING.diet} placement="care_diet" className="care-button" />
