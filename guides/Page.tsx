@@ -28,7 +28,7 @@ function AccidentExample() {
     </figure>
     <section className="together">
       <h2>어지럼 · 구역감 · 두근거림 · 불면</h2>
-      <p>저희가 진료해 보면, 교통사고로 오시는 분 중 <strong>약 절반</strong>은 이 중 한 가지 이상을 겪고 계십니다.</p>
+      <p>저희가 진료해 보면 교통사고 환자의 <strong>약 절반</strong>이 이 중 한 가지 이상을 겪습니다.</p>
       <p>증상에 맞춰 한약을 처방합니다.<strong className="course">7일분씩 세 차례, 총 21일분</strong></p>
     </section>
     <h2 className="treatment">통증 치료의 목표</h2>
@@ -43,8 +43,8 @@ function PageBody({ guide }: { guide: Guide }) {
       <h1>{title}</h1>
       <p className="lead">{intro}</p>
       {id === 'auto' && <AccidentExample />}
-      {id === 'pain' && <h2 className="treatment">치료 후 호전 정도를 확인하는 방법</h2>}
-      {id === 'ultrasound' && <p className="lead">아래와 같은 통증이 일반 약침이나 도침, 추나로 잘 낫지 않을 때 사용합니다.</p>}
+      {id === 'pain' && <h2 className="treatment">치료 후 확인하는 변화</h2>}
+      {id === 'ultrasound' && <p className="lead">일반 약침이나 도침, 추나로 잘 낫지 않는 통증에 사용합니다.</p>}
       {points.length > 0 && <dl className="points">
         {points.map(([what, how]) => <div key={what}><dt>{what}</dt><dd>{how}</dd></div>)}
       </dl>}
